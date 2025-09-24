@@ -11,7 +11,7 @@ import { RouterModule } from '@angular/router';
   selector: 'app-tasks',
   imports: [CommonModule, RouterModule, ReactiveFormsModule],
   templateUrl: './tasks.component.html',
-  styleUrls: ['./tasks.component.scss']
+  styleUrls: ['./tasks.component.css']
 })
 export class TasksComponent implements OnInit {
   tasks: Task[] = [];
@@ -51,7 +51,7 @@ export class TasksComponent implements OnInit {
   }
     */
 
-  
+
 
   onSubmit(): void {
   // No hacer nada si el formulario es inválido
