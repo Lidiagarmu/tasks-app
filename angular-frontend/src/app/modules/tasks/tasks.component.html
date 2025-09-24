@@ -24,21 +24,52 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
     </h2>
 
     <!-- FORMULARIO: input + botón -->
-
-    <!-- Input -->
-    <input #taskInput type="text" placeholder="Write here..." 
+<!-- ESTO LO REEMPLAZAMOS POR EL BLOQUE DE ABAJO    
+    
+<input #taskInput type="text" placeholder="Write here..." 
     class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 
          placeholder:text-slate-400 
          focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60 
            dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100
            outline-none"
        /> 
-
-      <!-- Botón Add -->
+   
     <button (click)="addTask(taskInput.value); taskInput.value = ''" 
        class="btn-indigo">
       Add
     </button>
+    
+    -->
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-2">
+  <!-- Input -->
+  <input type="text" formControlName="title" placeholder="Write here..." 
+    class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 
+           placeholder:text-slate-400 
+           focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60 
+           dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100
+           outline-none"
+    [attr.aria-invalid]="form.get('title')?.invalid ? 'true' : 'false'"
+    [attr.aria-describedby]="'title-required title-min'" />
+
+  <!-- Mensajes de error -->
+  <p id="title-required" role="alert" class="mt-1 text-sm text-red-600"
+     *ngIf="form.get('title')?.touched && form.get('title')?.hasError('required')">
+    Title is required.
+  </p>
+  <p id="title-min" role="alert" class="mt-1 text-sm text-red-600"
+     *ngIf="form.get('title')?.touched && form.get('title')?.hasError('minlength')">
+    Minimum 3 characters.
+  </p>
+
+  <!-- Botón Add -->
+  <button type="submit" [disabled]="form.invalid"
+    class="btn-indigo disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+    Add
+  </button>
+</form>
+
+
 
     <!-- LISTA DE TAREAS -->
     <!-- Si hay tareas, las muestro, si no, muestro "Nothing here..."-->
