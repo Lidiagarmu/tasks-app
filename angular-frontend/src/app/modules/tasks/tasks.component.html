@@ -34,19 +34,25 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
            outline-none"
        /> 
 
-      <!-- Botón Add? -->
+      <!-- Botón Add -->
     <button (click)="addTask(taskInput.value); taskInput.value = ''" 
        class="items-center rounded-lg bg-indigo-600 text-white px-4 py-2 text-sm font-medium shadow-sm
        hover:bg-indigo-500 active:bg-indigo-700 cursor-pointer
       focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500
        disabled:opacity-50">
-      Add?
+      Add
     </button>
 
     <!-- LISTA DE TAREAS -->
     <!-- Si hay tareas, las muestro, si no, muestro "Nothing here..."-->
 
-    <ul *ngIf="tasks.length > 0; else noTasks" class="mt-5 space-y-3">
+
+    <!-- Contenedor con scroll -->
+  <div *ngIf="tasks.length > 0; else noTasks" 
+     class="mt-5 max-h-88 overflow-y-auto space-y-3">
+      
+     <ul class="space-y-3">
+   
       <li *ngFor="let task of tasks" 
           class="flex justify-between items-center p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm 
              border border-slate-200 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors duration-150">
@@ -71,6 +77,7 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
         </button>
       </li>
     </ul>
+</div>
 
     <ng-template #noTasks>
       <p class="text-slate-700 dark:text-slate-300 leading-relaxed ml-10">
@@ -81,5 +88,4 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
 
 
 <!--FIN Task list-->
-
 
