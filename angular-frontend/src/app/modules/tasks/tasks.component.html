@@ -10,24 +10,27 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
   Back
 </button>
 
-<!----------------INICIO Task list ----------------->
+<!--INICIO Task list-->
 
 <div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
    
   <!-- He envuelto mi task list en un Card-->
   <div class="rounded-xl border border-slate-200/70 bg-white/70 dark:bg-slate-900/50 
-              backdrop-blur shadow-sm p-4 md:p-6">
+              backdrop-blur shadow-sm p-4 md:p-8 space-y-4">
     <!-- Título -->
-    <h2 class="text-lg md:text-xl text-white font-semibold">
+    <h2 class="text-2xl font-semibold text-center text-slate-900 dark:text-white">
     Task List
     </h2>
+
+    <!-- FORMULARIO: input + botón -->
 
     <!-- Input -->
     <input #taskInput type="text" placeholder="Write here..." 
     class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 
          placeholder:text-slate-400 
-         focus:border-transparent focus:ring-2 focus:ring-indigo-500/60 
-         dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100"
+         focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60 
+           dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100
+           outline-none"
        /> 
 
       <!-- Botón Add? -->
@@ -39,21 +42,31 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
       Add?
     </button>
 
-    <ul *ngIf="tasks.length > 0; else noTasks" class="mt-5">
+    <!-- LISTA DE TAREAS -->
+    <!-- Si hay tareas, las muestro, si no, muestro "Nothing here..."-->
+
+    <ul *ngIf="tasks.length > 0; else noTasks" class="mt-5 space-y-3">
       <li *ngFor="let task of tasks" 
-          class="flex justify-between p-1 bg-gray-50 border-b-4 border-green-500">
+          class="flex justify-between items-center p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm 
+             border border-slate-200 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors duration-150">
+        
         <span [class.completed]="task.completed" (click)="toggleTask(task)"
-          class="text-slate-700 dark:text-slate-300 leading-relaxed">
+          class="text-slate-700 dark:text-slate-100 cursor-pointer text-base leading-relaxed">
           {{ task.title }}
         </span>
 
          <!-- Botón X -->
         <button (click)="deleteTask(task.id)" 
         class="inline-flex items-center rounded-lg bg-rose-600 text-white px-3 py-1 text-sm font-medium shadow-sm 
-         hover:bg-rose-500 active:bg-rose-700 cursor-pointer
+         hover:bg-rose-400 active:bg-rose-700 cursor-pointer
          focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 
-         disabled:opacity-50">
-          ❌
+         disabled:opacity-50"
+         aria-label="Delete task">
+          <!-- Icono de papelera -->
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5-4h4m-4 0a1 1 0 00-1 1v1h6V4a1 1 0 00-1-1m-4 0h4"/>
+            </svg>
         </button>
       </li>
     </ul>
@@ -65,6 +78,7 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
     </div>
 </div>
 
-<!--------------- FIN Task list ------------------>
+
+<!--FIN Task list-->
 
 
