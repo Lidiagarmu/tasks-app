@@ -32,18 +32,14 @@ export class TasksComponent implements OnInit {
   //Fin definicion formulario reactivo
 
 
-  //estados y metodos para busqueda y filtrado
+ 
       //estado para el control de busqueda
         search = new FormControl('', { nonNullable: true });
         allTasks: Task[] = [];
         filteredTasks: Task[] = [];
-  //fin estados y metodos para busqueda y filtrado
+  
 
-  /* ANTIGUO ngOnInit
-  ngOnInit(): void {
-    this.loadTasks();
-  }
-    */
+
 
   //Nuevo ngOnInit con suscripcion al valor del control de busqueda
   ngOnInit() {
@@ -60,16 +56,6 @@ export class TasksComponent implements OnInit {
   //Fin nuevo ngOnInit
 
 
-  /* ANTIGUO loadTasks
-
-  loadTasks(): void {
-    this.taskService.getTasks().subscribe(
-      (tasks) => this.tasks = tasks,
-      (error) => console.error('Error fetching tasks:', error)
-    );
-  }
-
-  */
 
   //Nuevo loadTasks que guarda todas las tareas y aplica el filtro y metodo applyFilter
   loadTasks() {
@@ -79,6 +65,8 @@ export class TasksComponent implements OnInit {
   });
 }
 
+
+   //metodo applyFilter para filtrar tareas
   applyFilter(q: string) {
     if (!q) {
       this.filteredTasks = this.allTasks;
@@ -86,30 +74,16 @@ export class TasksComponent implements OnInit {
     }
     this.filteredTasks = this.allTasks.filter(t => t.title.toLowerCase().includes(q));
   }
-  //Fin nuevo loadTasks y metodo applyFilter
+ 
 
 
 
-  //Añadimos metodo onSubmit para manejar el envío del formulario
+//Añadimos metodo onSubmit para manejar el envío del formulario
 
 /**
  * Maneja el evento de envío del formulario para crear una nueva tarea.
- *
- * Flujo:
- *  ❌ Problema: El usuario intenta enviar un formulario inválido.
- *  ✅ Solución: La función retorna sin realizar ninguna acción.
- *
- *  ✅ Si el formulario es válido:
- *    1. Se construye un objeto `Task` a partir de los valores del formulario.
- *    2. Se asigna un `id` inicial (0) y el estado `completed` como `false`.
- *    3. Se llama al servicio `taskService.addTask()` para persistir la tarea.
- *    4. Al completarse la petición:
- *       - Se recarga la lista de tareas con `loadTasks()`.
- *       - Se reinicia el formulario con `form.reset()`.
- * 
  * @method onSubmit
  * @returns {void} No retorna ningún valor.
-
  * @remarks
  * Este método depende de:
  *  - `form`: instancia de `FormGroup` que contiene los valores del formulario.
@@ -137,11 +111,13 @@ export class TasksComponent implements OnInit {
 
   
 
+  //metodo toggleTask para marcar/desmarcar tarea como completada (revertir su estado)
   toggleTask(task: Task): void {
     task.completed = !task.completed;
     this.taskService.updateTask(task).subscribe(() => this.loadTasks());
   }
 
+  //metodo deleteTask para eliminar tarea
   deleteTask(id: number): void {
     this.taskService.deleteTask(id).subscribe(() => this.loadTasks());
   }
