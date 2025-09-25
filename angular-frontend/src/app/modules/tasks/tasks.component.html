@@ -68,7 +68,10 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
               class="w-full max-w-md rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm placeholder:text-slate-400 
               focus:border-transparent focus:ring-2 focus:ring-indigo-500/60" />
         
-        <!-- Lista filtrada -->
+    <!-- FIN BUSCADOR DE TAREAS -->
+      
+        
+    <!-- LISTA DE TAREAS FILTRADA -->
         <ul *ngIf="filteredTasks.length > 0; else noMatches" class="mt-5 divide-y divide-slate-200 space-y-3">
       <li *ngFor="let task of filteredTasks; trackBy: trackById"
           class="flex justify-between items-center p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm 
@@ -79,6 +82,7 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
           class="text-slate-700 dark:text-slate-100 cursor-pointer text-base leading-relaxed">
           {{ task.title }}
         </span>
+
 
         <!-- Botón eliminar -->
         <button (click)="deleteTask(task.id)" 
@@ -96,23 +100,18 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
         </button>
       </li>
     </ul>
-
+    
+    
     <ng-template #noMatches>
       <p class="mt-4 text-slate-400">No hay coincidencias para “{{ search.value }}”.</p>
     </ng-template>
 
 
-        <!-- FIN BUSCADOR DE TAREAS -->
-
-
-
-
-
-
+    <!-- FIN LISTA DE TAREAS FILTRADA -->
 
     </div>
 </div>
 
 
-<!--FIN Task list-->
+
 
