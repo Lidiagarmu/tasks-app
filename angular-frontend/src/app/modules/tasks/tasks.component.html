@@ -24,12 +24,12 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
     </h2>
 
 
-    <!-- FORMULARIO REACTIVO  input + mensajes de error + botón-->
+    <!-- FORMULARIO REACTIVO  input campo de texto + mensajes de error + botón-->
 
   <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-2">
 
     <!-- Input -->
-    <input type="text" formControlName="title" placeholder="Write here..." 
+    <input type="text" formControlName="title" placeholder="Escribe aquí..." 
       class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 
             placeholder:text-slate-400 
             focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60 
@@ -57,48 +57,59 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
 
     <!-- FIN FORMULARIO REACTIVO -->
 
-
     
-    <!-- LISTA DE TAREAS -->
-    <!-- Si hay tareas, las muestro, si no, muestro "Nothing here..."-->
+    <!-- BUSCADOR DE TAREAS -->
 
-
-    <!-- Contenedor con scroll -->
-  <div *ngIf="tasks.length > 0; else noTasks" 
-     class="mt-5 max-h-88 overflow-y-auto space-y-3">
-      
-     <ul class="space-y-3">
-   
-      <li *ngFor="let task of tasks" 
-          class="flex justify-between items-center p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm 
-             border border-slate-200 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors duration-150">
+      <!-- Input de búsqueda -->
+       <!-- FormControl independiente del FormGrpup. Este primero sera para busquedas y el segundo para alta de tareas-->
+      <!-- Usamos formControl para enlazar el input con el FormControl 'search' definido en el componente -->
+      <label for="task-search" class="sr-only">Buscar tareas</label>
+        <input id="task-search" type="search" [formControl]="search" placeholder="Buscar tareas..." autocomplete="off"
+              class="w-full max-w-md rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm placeholder:text-slate-400 
+              focus:border-transparent focus:ring-2 focus:ring-indigo-500/60" />
         
+        <!-- Lista filtrada -->
+        <ul *ngIf="filteredTasks.length > 0; else noMatches" class="mt-5 divide-y divide-slate-200 space-y-3">
+      <li *ngFor="let task of filteredTasks; trackBy: trackById"
+          class="flex justify-between items-center p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm 
+                border border-slate-200 dark:border-slate-700 hover:bg-gray-100 dark:hover:bg-slate-700 transition-colors duration-150">
+
+        <!-- Texto de la tarea -->
         <span [class.completed]="task.completed" (click)="toggleTask(task)"
           class="text-slate-700 dark:text-slate-100 cursor-pointer text-base leading-relaxed">
           {{ task.title }}
         </span>
 
-         <!-- Botón X -->
+        <!-- Botón eliminar -->
         <button (click)="deleteTask(task.id)" 
-        class="inline-flex items-center rounded-lg bg-rose-600 text-white px-3 py-1 text-sm font-medium shadow-sm 
-         hover:bg-rose-400 active:bg-rose-700 cursor-pointer
-         focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 
-         disabled:opacity-50"
-         aria-label="Delete task">
-          <!-- Icono de papelera -->
-            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          class="inline-flex items-center rounded-lg bg-rose-600 text-white px-3 py-1 text-sm font-medium shadow-sm 
+                hover:bg-rose-400 active:bg-rose-700 cursor-pointer
+                focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 
+                disabled:opacity-50"
+          aria-label="Delete task">
+          
+          <!-- Icono papelera -->
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
-            d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5-4h4m-4 0a1 1 0 00-1 1v1h6V4a1 1 0 00-1-1m-4 0h4"/>
-            </svg>
+              d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5-4h4m-4 0a1 1 0 00-1 1v1h6V4a1 1 0 00-1-1m-4 0h4"/>
+          </svg>
         </button>
       </li>
     </ul>
-</div>
 
-    <ng-template #noTasks>
-      <p class="text-slate-700 dark:text-slate-300 leading-relaxed ml-10">
-        Nothing here...</p>
+    <ng-template #noMatches>
+      <p class="mt-4 text-slate-600">No hay coincidencias para “{{ search.value }}”.</p>
     </ng-template>
+
+
+        <!-- FIN BUSCADOR DE TAREAS -->
+
+
+
+
+
+
+
     </div>
 </div>
 
