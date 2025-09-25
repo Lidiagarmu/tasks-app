@@ -33,6 +33,8 @@ export class TasksComponent implements OnInit {
     this.loadTasks();
   }
 
+
+
   loadTasks(): void {
     this.taskService.getTasks().subscribe(
       (tasks) => this.tasks = tasks,
@@ -40,19 +42,35 @@ export class TasksComponent implements OnInit {
     );
   }
 
-  /*
-  //Metodo modificado para usar formularios reactivos   
-   Añadimos metodo onSubmit para manejar el envío del formulario
-
-  addTask(title: string): void {
-    if (!title.trim()) return;
-    const newTask: Task = { id: 0, title, completed: false };
-    this.taskService.addTask(newTask).subscribe(() => this.loadTasks());
-  }
-    */
+  //Añadimos metodo onSubmit para manejar el envío del formulario
 
 
 
+
+/**
+ * Maneja el evento de envío del formulario para crear una nueva tarea.
+ *
+ * Flujo:
+ *  ❌ Problema: El usuario intenta enviar un formulario inválido.
+ *  ✅ Solución: La función retorna sin realizar ninguna acción.
+ *
+ *  ✅ Si el formulario es válido:
+ *    1. Se construye un objeto `Task` a partir de los valores del formulario.
+ *    2. Se asigna un `id` inicial (0) y el estado `completed` como `false`.
+ *    3. Se llama al servicio `taskService.addTask()` para persistir la tarea.
+ *    4. Al completarse la petición:
+ *       - Se recarga la lista de tareas con `loadTasks()`.
+ *       - Se reinicia el formulario con `form.reset()`.
+ * 
+ * @method onSubmit
+ * @returns {void} No retorna ningún valor.
+
+ * @remarks
+ * Este método depende de:
+ *  - `form`: instancia de `FormGroup` que contiene los valores del formulario.
+ *  - `taskService`: servicio encargado de manejar la persistencia de tareas.
+ *  - `loadTasks()`: método local que recarga la lista de tareas en el componente.
+ */
   onSubmit(): void {
   // No hacer nada si el formulario es inválido
   if (this.form.invalid) return;
@@ -70,8 +88,7 @@ export class TasksComponent implements OnInit {
     this.form.reset(); // limpiamos el input
   });
 }
-
-  //Fin metodo modificado para usar formularios reactivos
+  //Fin metodo onSubmit() para usar formularios reactivos
 
   
 
