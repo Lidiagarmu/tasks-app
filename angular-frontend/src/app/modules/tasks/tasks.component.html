@@ -14,7 +14,7 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
 
 <!--INICIO Task list-->
 
-<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-6">
+<div class="mx-auto px-4 sm:px-6 lg:px-8 py-6 max-w-2xl">
    
   <!-- He envuelto mi task list en un Card-->
   <div class="rounded-xl border border-slate-200/70 bg-white/70 dark:bg-slate-900/50 
@@ -25,40 +25,6 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
     </h2>
 
 
-    <!-- FORMULARIO REACTIVO  input campo de texto + mensajes de error + botón-->
-
-  <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-2">
-
-    <!-- Input -->
-    <input type="text" formControlName="title" placeholder="Escribe aquí..." 
-      class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 
-            placeholder:text-slate-400 
-            focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60 
-            dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100
-            outline-none"
-      [attr.aria-invalid]="form.get('title')?.invalid ? 'true' : 'false'"
-      [attr.aria-describedby]="'title-required title-min'" />
-
-    <!-- Mensajes de error -->
-    <p id="title-required" role="alert" class="mt-1 text-sm text-red-600"
-      *ngIf="form.get('title')?.touched && form.get('title')?.hasError('required')">
-      El título es obligatorio.
-    </p>
-    <p id="title-min" role="alert" class="mt-1 text-sm text-red-600"
-      *ngIf="form.get('title')?.touched && form.get('title')?.hasError('minlength')">
-      Mínimo 3 caracteres.
-    </p>
-
-    <!-- Botón Add -->
-    <button type="submit" [disabled]="form.invalid"
-      class="btn-indigo disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
-      Añadir
-    </button>
-</form>
-
-    <!-- FIN FORMULARIO REACTIVO -->
-
-    
     <!-- BUSCADOR DE TAREAS -->
       
     <div class="relative w-full max-w-md">
@@ -81,7 +47,49 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
     </div>
     <!-- FIN BUSCADOR DE TAREAS -->
       
+
         
+    <!-- FORMULARIO REACTIVO  input campo de texto + mensajes de error + botón-->
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-2">
+
+
+    <!-- Contenedor flex para input + botón -->
+    <div class="flex items-center space-x-2 max-w-md">
+      <!-- Input -->
+      <input type="text" formControlName="title" placeholder="Escribe aquí..." 
+        class="flex-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 
+              placeholder:text-slate-400 
+              focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60 
+              dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100
+              outline-none"
+        [attr.aria-invalid]="form.get('title')?.invalid ? 'true' : 'false'"
+        [attr.aria-describedby]="'title-required title-min'" />
+
+      <!-- Botón Add -->
+      <button type="submit" [disabled]="form.invalid"
+        class="btn-indigo disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+        Añadir
+      </button>
+    </div>
+
+        <!-- Mensajes de error -->
+      <p id="title-required" role="alert" class="mt-1 text-sm text-red-600"
+        *ngIf="form.get('title')?.touched && form.get('title')?.hasError('required')">
+        El título es obligatorio.
+      </p>
+      <p id="title-min" role="alert" class="mt-1 text-sm text-red-600"
+        *ngIf="form.get('title')?.touched && form.get('title')?.hasError('minlength')">
+        Mínimo 3 caracteres.
+      </p>
+  </form>
+
+    <!-- FIN FORMULARIO REACTIVO -->
+
+
+
+
+
     <!-- LISTA DE TAREAS FILTRADA -->
         <ul *ngIf="filteredTasks.length > 0; else noMatches" class="mt-5 divide-y divide-slate-200 space-y-3">
       <li *ngFor="let task of filteredTasks; trackBy: trackById"
