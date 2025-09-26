@@ -10,6 +10,10 @@ import { RouterModule } from '@angular/router';
 //importaciones para busqueda y filtrado
  import { startWith, map, debounceTime, distinctUntilChanged } from 'rxjs/operators';
 
+ //importacion para notificaciones
+import { ToastService } from '../../shared/services/toast.service';
+
+
 
 @Component({
   selector: 'app-tasks',
@@ -24,7 +28,7 @@ export class TasksComponent implements OnInit {
   //Esto crea un formulario reactivo con un control llamado title que es requerido y con mínimo 3 caracteres
     form: FormGroup;
 
-    constructor(private taskService: TaskService, private fb: FormBuilder) {
+    constructor(private taskService: TaskService, private fb: FormBuilder,  private toastService: ToastService ) {
       this.form = this.fb.group({
         title: ['', [Validators.required, Validators.minLength(3)]]
       });
@@ -57,6 +61,7 @@ export class TasksComponent implements OnInit {
 
 
 
+
   //Nuevo loadTasks que guarda todas las tareas y aplica el filtro y metodo applyFilter
   loadTasks() {
   this.taskService.getTasks().subscribe(tasks => {
@@ -83,12 +88,6 @@ export class TasksComponent implements OnInit {
 /**
  * Maneja el evento de envío del formulario para crear una nueva tarea.
  * @method onSubmit
- * @returns {void} No retorna ningún valor.
- * @remarks
- * Este método depende de:
- *  - `form`: instancia de `FormGroup` que contiene los valores del formulario.
- *  - `taskService`: servicio encargado de manejar la persistencia de tareas.
- *  - `loadTasks()`: método local que recarga la lista de tareas en el componente.
  */
   onSubmit(): void {
   // No hacer nada si el formulario es inválido
@@ -105,6 +104,17 @@ export class TasksComponent implements OnInit {
   this.taskService.addTask(newTask).subscribe(() => {
     this.loadTasks(); // recargamos la lista
     this.form.reset(); // limpiamos el input
+
+    // 🔔 Disparar toast
+    this.toastService.show({
+      message: 'Tarea creada',
+      type: 'success',
+      dismissible: true,
+      duration: 5000 // 5 segundos
+    });
+
+
+
   });
 }
   //Fin metodo onSubmit() para usar formularios reactivos
@@ -120,6 +130,16 @@ export class TasksComponent implements OnInit {
   //metodo deleteTask para eliminar tarea
   deleteTask(id: number): void {
     this.taskService.deleteTask(id).subscribe(() => this.loadTasks());
+
+     // 🔔 Disparar toast de éxito
+    this.toastService.show({
+      message: 'Tarea eliminada',
+      type: 'success',
+      dismissible: true,
+      duration: 5000
+    });
+
+  
   }
 
 
