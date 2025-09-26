@@ -1,12 +1,16 @@
+
+<!--  ANTES
+  
 <section class="flex flex-col items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8 ">
 
    <article class="bg-white/10 backdrop-blur-md rounded-xl p-8 text-center shadow-lg max-w-md w-full">
-    <!-- Título -->
+    
+    *titulo
     <h1  class="text-3xl md:text-4xl font-bold text-white text-center mb-6">
       Welcome to the Landing Page
     </h1>
    
-    <!-- Botón que lleva a /tasks -->
+   *Botón que lleva a /tasks 
     <button 
       routerLink="/tasks" 
       class="btn-indigo"
@@ -16,5 +20,76 @@
 
   </article>
 </section>
+
+
+
+-->
+
+
+
+<!-- Carrusel de bienvenida -->
+<section class="flex flex-col items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8 ">
+
+  <!-- Swiper container -->
+  <div class="w-full max-w-xl">
+    <div class="swiper mySwiper rounded-2xl shadow-lg overflow-hidden">
+      <div class="swiper-wrapper">
+
+        <!-- Slide 1 -->
+        <div class="swiper-slide flex flex-col items-center justify-center bg-white/10 backdrop-blur-md p-10 text-center">
+          <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">✨ Welcome to the Landing Page</h1>
+          <p class="text-white/80 mb-6">Descubre todo lo que tenemos preparado para ti.</p>
+          <button routerLink="/tasks" class="btn-indigo">Click me</button>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="swiper-slide flex flex-col items-center justify-center bg-white/10 backdrop-blur-md p-10 text-center">
+          <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">🚀 Potencia tu Productividad</h1>
+          <p class="text-white/80 mb-6">Gestiona tus tareas de manera rápida y sencilla.</p>
+          <button routerLink="/tasks" class="btn-indigo">Ver tareas</button>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="swiper-slide flex flex-col items-center justify-center bg-white/10 backdrop-blur-md p-10 text-center">
+          <h1 class="text-3xl md:text-4xl font-bold text-white mb-4">🎯 Enfócate en lo importante</h1>
+          <p class="text-white/80 mb-6">Crea, organiza y completa tus proyectos sin estrés.</p>
+          <button routerLink="/tasks" class="btn-indigo">Comenzar</button>
+        </div>
+
+      </div>
+
+      <!-- Paginación y navegación -->
+      <div class="swiper-pagination"></div>
+      <div class="swiper-button-next text-white"></div>
+      <div class="swiper-button-prev text-white"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Importar SwiperJS -->
+<link
+  rel="stylesheet"
+  href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css"
+/>
+<script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+<!-- Inicialización -->
+<script>
+  const swiper = new Swiper(".mySwiper", {
+    loop: true,
+    autoplay: {
+      delay: 4000,
+      disableOnInteraction: false,
+    },
+    pagination: {
+      el: ".swiper-pagination",
+      clickable: true,
+    },
+    navigation: {
+      nextEl: ".swiper-button-next",
+      prevEl: ".swiper-button-prev",
+    },
+  });
+</script>
 
 
