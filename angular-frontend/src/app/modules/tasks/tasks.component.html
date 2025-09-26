@@ -91,6 +91,7 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
 
 
     <!-- LISTA DE TAREAS FILTRADA -->
+     <div class="max-h-80 overflow-y-auto mt-5">
         <ul *ngIf="filteredTasks.length > 0; else noMatches" class="mt-5 divide-y divide-slate-200 space-y-3">
       <li *ngFor="let task of filteredTasks; trackBy: trackById"
           class="flex justify-between items-center p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm 
@@ -124,6 +125,7 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
     <ng-template #noMatches>
       <p class="mt-4 text-slate-400">No hay coincidencias para “{{ search.value }}”.</p>
     </ng-template>
+    </div>
 
 
     <!-- FIN LISTA DE TAREAS FILTRADA -->
