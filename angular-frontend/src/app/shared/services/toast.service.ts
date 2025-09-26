@@ -35,17 +35,3 @@ export class ToastService {
     this._toasts.next(updated);
   }
 }
-
- /*BehaviorSubject<Toast[]>: guarda la lista actual de toasts y permite que los componentes se suscriban a cambios en tiempo real.
-
-toasts$: observable público para que los componentes escuchen los toasts y se actualicen automáticamente.
-
-show(toast):
-
-Genera un id único.
-
-Inserta el nuevo toast en la lista.
-
-Si duration > 0, programa dismiss automático.
-
-dismiss(id): elimina un toast filtrando por id.*/
