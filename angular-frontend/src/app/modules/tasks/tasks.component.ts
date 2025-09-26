@@ -108,7 +108,7 @@ export class TasksComponent implements OnInit {
 
     // 🔔 Disparar toast
     this.toastService.show({
-      message: 'Tarea creada',
+      message: 'Tarea creada con éxito',
       type: 'success',
       dismissible: true,
       duration: 5000 // 5 segundos
@@ -134,7 +134,7 @@ export class TasksComponent implements OnInit {
 
      // 🔔 Disparar toast de éxito
     this.toastService.show({
-      message: 'Tarea eliminada',
+      message: 'Tarea eliminada definitivamente',
       type: 'success',
       dismissible: true,
       duration: 5000
