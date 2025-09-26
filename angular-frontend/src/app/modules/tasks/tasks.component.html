@@ -8,7 +8,8 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
        disabled:opacity-50
         mt-4 ml-4">
       
-  Atrás
+    <!-- Icono de flecha hacia la izquierda -->
+  <svg  xmlns="http://www.w3.org/2000/svg"  width="24"  height="24"  viewBox="0 0 24 24"  fill="none"  stroke="currentColor"  stroke-width="2"  stroke-linecap="round"  stroke-linejoin="round"  class="icon icon-tabler icons-tabler-outline icon-tabler-arrow-left"><path stroke="none" d="M0 0h24v24H0z" fill="none"/><path d="M5 12l14 0" /><path d="M5 12l6 6" /><path d="M5 12l6 -6" /></svg>
 </button>
 
 <!--INICIO Task list-->
@@ -59,15 +60,25 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
 
     
     <!-- BUSCADOR DE TAREAS -->
-
-      <!-- Input de búsqueda -->
-       <!-- FormControl independiente del FormGrpup. Este primero sera para busquedas y el segundo para alta de tareas-->
-      <!-- Usamos formControl para enlazar el input con el FormControl 'search' definido en el componente -->
-      <label for="task-search" class="sr-only">Buscar tareas</label>
-        <input id="task-search" type="search" [formControl]="search" placeholder="Buscar tareas..." autocomplete="off"
-              class="w-full max-w-md rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm placeholder:text-slate-400 
-              focus:border-transparent focus:ring-2 focus:ring-indigo-500/60" />
-        
+      
+    <div class="relative w-full max-w-md">
+      
+          <!-- Input de búsqueda -->
+          <!-- FormControl independiente del FormGrpup. Este primero sera para busquedas y el segundo para alta de tareas-->
+          <!-- Usamos formControl para enlazar el input con el FormControl 'search' definido en el componente -->
+          <label for="task-search" class="sr-only">Buscar tareas</label>
+            <input id="task-search" type="search" [formControl]="search" placeholder="Buscar tareas..." autocomplete="off"
+                  class="w-full max-w-md rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm placeholder:text-slate-400 
+                  focus:border-transparent focus:ring-2 focus:ring-indigo-500/60" />
+          
+          <!-- Ícono lupa -->
+          <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
+            </svg>
+          </div>
+       
+    </div>
     <!-- FIN BUSCADOR DE TAREAS -->
       
         

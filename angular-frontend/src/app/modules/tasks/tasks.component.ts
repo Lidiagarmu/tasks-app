@@ -84,11 +84,6 @@ export class TasksComponent implements OnInit {
 
 
 //Añadimos metodo onSubmit para manejar el envío del formulario
-
-/**
- * Maneja el evento de envío del formulario para crear una nueva tarea.
- * @method onSubmit
- */
   onSubmit(): void {
   // No hacer nada si el formulario es inválido
   if (this.form.invalid) return;
@@ -101,8 +96,14 @@ export class TasksComponent implements OnInit {
   };
 
   // Llamamos al servicio para agregar la tarea
-  this.taskService.addTask(newTask).subscribe(() => {
-    this.loadTasks(); // recargamos la lista
+  this.taskService.addTask(newTask).subscribe((addedTask) => {
+
+    //en lugar de esto  para recargar lista -> this.loadTasks();  
+
+    //esto para que la tarea nueva aparezca al final de la lista sin recargar todo
+    this.allTasks.push(addedTask); // nuevo al final
+    this.applyFilter(this.search.value.trim().toLowerCase());
+    
     this.form.reset(); // limpiamos el input
 
     // 🔔 Disparar toast
