@@ -5,7 +5,7 @@
            dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700 
            focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 
            disabled:opacity-50
-           absolute top-4 left-4"> <!-- Posicionamos el botón en la esquina superior izquierda -->
+          mt-20 ml-4"> <!-- Posicionamos el botón en la esquina superior izquierda -->
       
     <!-- Icono de flecha hacia la izquierda -->
     <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -18,12 +18,14 @@
 
 
 <!-- Contenedor principal centrado -->
-
 <section class="flex flex-col items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8 text-white">
 
+  
   <article class="bg-white/10 backdrop-blur-md rounded-xl p-8 shadow-lg max-w-2xl w-full relative
          h-[500px] flex flex-col justify-center">
 
+
+         
     <!-- Slide actual -->
     <div *ngFor="let step of steps; let i = index">
       <div *ngIf="i === currentStep" class="space-y-6 text-center">
