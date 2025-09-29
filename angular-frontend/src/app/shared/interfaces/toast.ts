@@ -4,9 +4,9 @@ export interface Toast {
   id: string; 
   message: string; 
   type: ToastType;
-  dismissible: boolean; 
   duration: number;
 }
+
 
 
 
