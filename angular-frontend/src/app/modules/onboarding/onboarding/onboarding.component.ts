@@ -34,9 +34,9 @@ export class OnboardingComponent {
       placeholder: "Captura de la lista con el botón de eliminar."
     },
     {
-      title: "Paso 5. Revisar tareas",
+      title: "Paso 5. Búsqueda de tareas",
       description: "Usa el campo de búsqueda para encontrar rápidamente tareas existentes. Escribe palabras clave y observa cómo la lista se filtra automáticamente.",
-      placeholder: "Captura de la lista con el botón de eliminar."
+      placeholder: "Captura input búsqueda."
     }
   ];
 
