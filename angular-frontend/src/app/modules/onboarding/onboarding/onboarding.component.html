@@ -1,1 +1,76 @@
-<p>onboarding works!</p>
+<!-- Botón Back -->
+<button routerLink="/"
+    class="inline-flex items-center rounded-lg border border-slate-300 bg-white text-slate-900 px-4 py-2 text-sm font-medium shadow-sm 
+           hover:bg-slate-600 cursor-pointer
+           dark:bg-slate-800 dark:text-slate-100 dark:border-slate-700 
+           focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 
+           disabled:opacity-50
+           absolute top-4 left-4"> <!-- Posicionamos el botón en la esquina superior izquierda -->
+      
+    <!-- Icono de flecha hacia la izquierda -->
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <path stroke="none" d="M0 0h24v24H0z" fill="none"/>
+      <path d="M5 12l14 0" />
+      <path d="M5 12l6 6" />
+      <path d="M5 12l6 -6" />
+    </svg>
+</button>
+
+
+<section class="flex flex-col items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8 text-white">
+
+  <article class="bg-white/10 backdrop-blur-md rounded-xl p-8 shadow-lg max-w-2xl w-full relative
+         h-[500px] flex flex-col justify-center">
+
+    <!-- Slide actual -->
+    <div *ngFor="let step of steps; let i = index">
+      <div *ngIf="i === currentStep" class="space-y-6 text-center">
+
+        <h2 class="text-2xl font-bold">
+          {{ step.title }}
+        </h2>
+        <p class="text-lg leading-relaxed">
+          {{ step.description }}
+        </p>
+
+        <!-- Placeholder para capturas -->
+        <div class="w-full h-48 bg-slate-700/40 rounded-lg flex items-center justify-center text-slate-300 text-sm italic">
+          {{ step.placeholder }}
+        </div>
+      </div>
+    </div>
+
+    <!-- Flechas de navegación (más grandes y fuera del card) -->
+    <button 
+      (click)="prevStep()"
+      [disabled]="currentStep === 0"
+      class="absolute -left-6 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center 
+             rounded-full bg-slate-700 hover:bg-slate-600 disabled:opacity-40 text-2xl shadow-lg">
+      &#8249;
+    </button>
+
+    <button 
+      (click)="nextStep()"
+      [disabled]="currentStep === steps.length - 1"
+      class="absolute -right-6 top-1/2 -translate-y-1/2 w-12 h-12 flex items-center justify-center 
+             rounded-full bg-indigo-600 hover:bg-indigo-500 disabled:opacity-40 text-2xl shadow-lg">
+      &#8250;
+    </button>
+
+    <!-- CTA final (solo visible en la última slide) -->
+    <div *ngIf="currentStep === steps.length - 1" class="flex gap-4 justify-center mt-6">
+      <a routerLink="/" class="px-4 py-2 rounded-lg bg-slate-600 hover:bg-slate-500 text-center">Volver a Inicio</a>
+      <a routerLink="/tasks" class="px-4 py-2 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-center">Ir a tareas</a>
+    </div>
+
+    <!-- Indicadores -->
+    <div class="flex justify-center gap-2 mt-6">
+      <span *ngFor="let step of steps; let i = index"
+        class="w-3 h-3 rounded-full transition-colors duration-300"
+        [class.bg-indigo-500]="i === currentStep"
+        [class.bg-slate-500]="i !== currentStep">
+      </span>
+    </div>
+  </article>
+
+</section>
