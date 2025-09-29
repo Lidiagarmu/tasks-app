@@ -1,10 +1,13 @@
 import { Component } from '@angular/core';
+import { RouterModule } from '@angular/router';
+import { CommonModule } from '@angular/common';
+
 
 @Component({
   selector: 'app-logo-button',
-  imports: [],
+  imports: [CommonModule, RouterModule],
   templateUrl: './logo-button.component.html',
-  styleUrl: './logo-button.component.css'
+
 })
 export class LogoButtonComponent {
 

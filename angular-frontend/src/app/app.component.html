@@ -1,11 +1,22 @@
-<!--
-class="min-h-screen bg-gradient-to-r from-[#480048] to-[#C04848]"
-class="min-h-screen bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 "
--->
 
 <main  class="min-h-screen bg-gradient-to-r from-[#480048] to-[#C04848] ">
+  
+  <!-- Header fijo arriba -->
+  <app-header></app-header>
+  
+  <!-- Contenido dinámico (landing, tasks, onboarding) -->
+  <section class="flex-1 pt-16"> <!-- pt-16 deja espacio bajo el navbar fijo -->
   <router-outlet></router-outlet>
+  </section>
 
+
+
+
+  <!-- Footer al final -->
+  <app-footer></app-footer>
+
+
+  <!-- Toast de notificaciones -->
   <app-toast></app-toast>
   
 </main>

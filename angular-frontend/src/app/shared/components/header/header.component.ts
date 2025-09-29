@@ -1,11 +1,15 @@
 import { Component } from '@angular/core';
+import {LogoButtonComponent} from '../logo-button/logo-button.component';
+import { CommonModule } from '@angular/common';
+import { RouterModule } from '@angular/router';
 
 @Component({
   selector: 'app-header',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule, RouterModule, LogoButtonComponent],
   templateUrl: './header.component.html',
-  styleUrl: './header.component.css'
+  
 })
 export class HeaderComponent {
-
+  isOpen = false; // controla el menú hamburguesa
 }

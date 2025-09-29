@@ -1,1 +1,55 @@
-<p>header works!</p>
+<nav class="fixed top-0 left-0 right-0 z-50 bg-white/10 backdrop-blur-md shadow">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex items-center justify-between py-1">
+      
+      <!-- Logo que lleva al home -->
+      <app-logo-button></app-logo-button>
+
+      <!-- Botón hamburguesa (solo en móvil) -->
+      <div class="flex md:hidden">
+        <button 
+          (click)="isOpen = !isOpen"
+          type="button"
+          class="inline-flex items-center justify-center p-2 rounded-md text-gray-200 hover:text-white hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-white"
+          aria-controls="mobile-menu"
+          aria-expanded="false">
+          
+          <!-- Icono hamburguesa -->
+          <svg *ngIf="!isOpen" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M4 6h16M4 12h16M4 18h16"/>
+          </svg>
+
+          <!-- Icono cerrar -->
+          <svg *ngIf="isOpen" class="block h-6 w-6" xmlns="http://www.w3.org/2000/svg" fill="none"
+            viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+              d="M6 18L18 6M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+
+  <!-- Links en escritorio -->
+      <div class="hidden md:flex space-x-8">
+        <a routerLink="/" routerLinkActive="text-indigo-400"
+           class="text-white hover:text-indigo-300 font-medium transition">Home</a>
+        <a routerLink="/onboarding" routerLinkActive="text-indigo-400"
+           class="text-white hover:text-indigo-300 font-medium transition">Onboarding</a>
+        <a routerLink="/tasks" routerLinkActive="text-indigo-400"
+           class="text-white hover:text-indigo-300 font-medium transition">Tareas</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Links en móvil -->
+  <div *ngIf="isOpen" class="md:hidden px-2 pt-2 pb-3 space-y-1">
+    <a routerLink="/" routerLinkActive="bg-indigo-600"
+       class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-500">Home</a>
+    <a routerLink="/onboarding" routerLinkActive="bg-indigo-600"
+       class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-500">Onboarding</a>
+    <a routerLink="/tasks" routerLinkActive="bg-indigo-600"
+       class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-500">Tareas</a>
+  </div>
+
+</nav>
