@@ -1,7 +1,7 @@
 import { Routes } from '@angular/router';
 import { TasksComponent } from './modules/tasks/tasks.component';
 import { LandingComponent } from './modules/landing/landing.component';
-import { OnboardingComponent } from './modules/onboarding/onboarding/onboarding.component';
+import { OnboardingComponent } from './modules/onboarding/onboarding.component';
 
 
 export const routes: Routes = [
