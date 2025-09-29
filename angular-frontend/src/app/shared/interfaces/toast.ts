@@ -1,5 +1,12 @@
 export type ToastType = 'success' | 'error' | 'info' | 'warning';
+
 export interface Toast {
-  id: string; message: string; type: ToastType;
-  dismissible: boolean; duration: number;
+  id: string; 
+  message: string; 
+  type: ToastType;
+  dismissible: boolean; 
+  duration: number;
 }
+
+
+

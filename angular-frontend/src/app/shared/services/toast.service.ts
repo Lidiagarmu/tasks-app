@@ -35,3 +35,4 @@ export class ToastService {
     this._toasts.next(updated);
   }
 }
+
