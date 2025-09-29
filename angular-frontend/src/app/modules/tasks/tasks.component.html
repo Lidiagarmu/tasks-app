@@ -33,12 +33,12 @@ class="inline-flex items-center rounded-lg border border-slate-300 bg-white text
           <!-- FormControl independiente del FormGrpup. Este primero sera para busquedas y el segundo para alta de tareas-->
           <!-- Usamos formControl para enlazar el input con el FormControl 'search' definido en el componente -->
           <label for="task-search" class="sr-only">Buscar tareas</label>
-            <input id="task-search" type="search" [formControl]="search" placeholder=". Buscar tareas..." autocomplete="off"
+            <input id="task-search" type="search" [formControl]="search" placeholder="Buscar tareas..." autocomplete="off"
                   class="w-full max-w-md rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm placeholder:text-slate-400 
                   focus:border-transparent focus:ring-2 focus:ring-indigo-500/60" />
           
           <!-- Ícono lupa -->
-          <div class="absolute inset-y-0 left-0 flex items-center pr-3 pointer-events-none">
+          <div class="absolute inset-y-0 right-4 flex items-center pr-3 pointer-events-none">
             <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-slate-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-4.35-4.35M11 19a8 8 0 100-16 8 8 0 000 16z" />
             </svg>

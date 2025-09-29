@@ -4,7 +4,7 @@
   <ng-container *ngFor="let toast of toastService.toasts$ | async">
     <div
       [ngClass]="[
-        'w-full md:w-80 rounded-lg border p-3 shadow-lg backdrop-blur bg-white/90 dark:bg-slate-900/80 text-slate-900 dark:text-slate-100 transition-transform transition-opacity duration-200 motion-reduce:transition-none',
+        'w-full md:w-80 rounded-lg border p-3 shadow-lg backdrop-blur bg-white/90 dark:bg-slate-900/80 text-slate-900 dark:text-slate-100  transition-opacity duration-200 motion-reduce:transition-none',
         toast.type === 'success' ? 'border-emerald-300 shadow-emerald-200/50' : '',
         toast.type === 'error' ? 'border-rose-300 shadow-rose-200/50' : '',
         toast.type === 'info' ? 'border-sky-300 shadow-sky-200/50' : '',
