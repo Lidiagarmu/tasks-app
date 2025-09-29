@@ -10,7 +10,7 @@ import { RouterModule } from '@angular/router';
 })
 export class OnboardingComponent {
 
-   currentStep = 0;
+   currentStep = 0; //paso actual. Para mostrar paso 1 del arreglo de steps
 
   steps = [
     {
