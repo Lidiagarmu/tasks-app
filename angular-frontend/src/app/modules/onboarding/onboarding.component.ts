@@ -35,7 +35,7 @@ export class OnboardingComponent {
     },
     {
       title: "Paso 5. Búsqueda de tareas",
-      description: "Usa el campo de búsqueda para encontrar rápidamente tareas existentes. Escribe palabras clave y observa cómo la lista se filtra automáticamente.",
+      description: "Usa el campo de búsqueda para encontrar rápidamente tareas existentes.",
       image:"/assets/images/onboarding/paso5.png"
     }
   ];
