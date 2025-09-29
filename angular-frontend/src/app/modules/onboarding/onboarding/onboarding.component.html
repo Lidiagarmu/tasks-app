@@ -17,6 +17,8 @@
 </button>
 
 
+<!-- Contenedor principal centrado -->
+
 <section class="flex flex-col items-center justify-center min-h-screen px-4 sm:px-6 lg:px-8 text-white">
 
   <article class="bg-white/10 backdrop-blur-md rounded-xl p-8 shadow-lg max-w-2xl w-full relative
@@ -26,28 +28,24 @@
     <div *ngFor="let step of steps; let i = index">
       <div *ngIf="i === currentStep" class="space-y-6 text-center">
 
-        <h2 class="text-2xl font-bold">
-          {{ step.title }}
-        </h2>
+            <h2 class="text-2xl font-bold">
+            {{ step.title }}
+            </h2>
 
-        <p class="text-lg leading-relaxed">
-          {{ step.description }}
-        </p>
+            <p class="text-lg leading-relaxed">
+            {{ step.description }}
+            </p>
   
 
-        <!-- Placeholder para capturas -->
-       <div class="w-full h-64 rounded-lg flex items-center justify-center overflow-hidden">
-            <!-- Esto muestra la imagen si existe -->
-            <img *ngIf="step.image" [src]="step.image" alt="{{step.title}}" class="w-full h-full object-contain" />
+            <!-- Imágenes -->
+            <div class="w-full h-64 rounded-lg flex items-center justify-center overflow-hidden">
             
-            <!-- Esto muestra el texto placeholder si no hay imagen -->
-            <span *ngIf="!step.image" class="text-slate-300 text-sm italic">
-                {{ step.placeholder }}
-            </span>
-        </div>
+                    <img *ngIf="step.image" [src]="step.image" alt="{{step.title}}" class="w-full h-full object-contain" /> 
+               
+            </div>
 
 
-            <!-- Flechas de navegación (más grandes y fuera del card) -->
+            <!-- Flechas de navegación -->
             <button 
             (click)="prevStep()"
             [disabled]="currentStep === 0"
@@ -80,9 +78,8 @@
             </div>
 
         </div>
-    </div>
-        
-        
+    </div>             
   </article>
-
 </section>
+
+<!-- Fin Contenedor principal centrado -->
