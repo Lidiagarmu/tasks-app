@@ -30,26 +30,28 @@
         </button>
       </div>
 
-  <!-- Links en escritorio -->
-      <div class="hidden md:flex space-x-8">
-        <a routerLink="/" routerLinkActive="text-indigo-400"
-           class="text-white hover:text-indigo-300 font-medium transition">Home</a>
-        <a routerLink="/onboarding" routerLinkActive="text-indigo-400"
-           class="text-white hover:text-indigo-300 font-medium transition">Onboarding</a>
-        <a routerLink="/tasks" routerLinkActive="text-indigo-400"
-           class="text-white hover:text-indigo-300 font-medium transition">Tareas</a>
+      <!-- Links en escritorio -->
+          <div class="hidden md:flex space-x-8">
+            <a routerLink="/" routerLinkActive="text-indigo-400"
+            [routerLinkActiveOptions]="{ exact: true }"
+              class="text-white hover:text-indigo-300 font-medium transition">Home</a>
+            <a routerLink="/onboarding" routerLinkActive="text-indigo-400"
+              class="text-white hover:text-indigo-300 font-medium transition">Onboarding</a>
+            <a routerLink="/tasks" routerLinkActive="text-indigo-400"
+              class="text-white hover:text-indigo-300 font-medium transition">Tareas</a>
+          </div>
+        </div>
       </div>
-    </div>
-  </div>
 
-  <!-- Links en móvil -->
-  <div *ngIf="isOpen" class="md:hidden px-2 pt-2 pb-3 space-y-1">
-    <a routerLink="/" routerLinkActive="bg-indigo-600"
-       class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-500">Home</a>
-    <a routerLink="/onboarding" routerLinkActive="bg-indigo-600"
-       class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-500">Onboarding</a>
-    <a routerLink="/tasks" routerLinkActive="bg-indigo-600"
-       class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-500">Tareas</a>
-  </div>
+      <!-- Links en móvil -->
+      <div *ngIf="isOpen" class="md:hidden px-2 pt-2 pb-3 space-y-1">
+        <a routerLink="/" routerLinkActive="bg-indigo-600"
+        [routerLinkActiveOptions]="{ exact: true }"
+          class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-500">Home</a>
+        <a routerLink="/onboarding" routerLinkActive="bg-indigo-600"
+          class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-500">Onboarding</a>
+        <a routerLink="/tasks" routerLinkActive="bg-indigo-600"
+          class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-500">Tareas</a>
+      </div>
 
 </nav>
