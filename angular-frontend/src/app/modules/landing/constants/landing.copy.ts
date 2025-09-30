@@ -1,0 +1,11 @@
+/**
+ * Archivo de constantes para la vista Landing
+ * Formato: objeto plano agrupado por secciones (hero)
+ * Solo contiene strings o pequeños objetos, sin lógica.
+ */
+
+export const LANDING_COPY = {
+  hero: {
+    title: 'Welcome to the Landing Page'
+  }
+};
