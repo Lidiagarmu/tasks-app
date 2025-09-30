@@ -2,6 +2,8 @@ import { Component } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { RouterModule } from '@angular/router';
 
+import { ONBOARDING_COPY } from './constants/onboarding.copy';
+
 @Component({
   selector: 'app-onboarding',
   imports: [CommonModule, RouterModule],
@@ -10,35 +12,15 @@ import { RouterModule } from '@angular/router';
 })
 export class OnboardingComponent {
 
+  // readonly: propiedad que no nos permite reasignar despues de inicializarla. 
+  // nos reemplaza copy por el contenido de ONBOARDING_COPY el cual si podemos leer sus valores y acceder a sus propiedades
+  readonly copy = ONBOARDING_COPY; 
+
    currentStep = 0; //paso actual. Para mostrar paso 1 del arreglo de steps
 
-  steps = [
-    {
-      title: "Paso 1. Ir a la lista de tareas",
-      description: "Desde la página de inicio, haz clic en 'Ir a tareas' para acceder a tu lista de tareas.",
-      image: "/assets/images/onboarding/paso1.png"
-    },
-    {
-      title: "Paso 2. Escribir una tarea",
-      description: "En el campo de texto 'Escribe aquí...' introduce el título de tu tarea, por ejemplo 'Comprar pan'.",
-      image: "/assets/images/onboarding/paso2.png"
-    },
-    {
-      title: "Paso 3. Añadir la tarea",
-      description: "Haz clic en el botón 'Añadir'. Tu nueva tarea aparecerá en la lista.",
-      image: "/assets/images/onboarding/paso3.png"
-    },
-    {
-      title: "Paso 4. Eliminar tareas",
-      description: "Usa el botón de la papelera para eliminar la tarea.",
-      image: "/assets/images/onboarding/paso4.png"
-    },
-    {
-      title: "Paso 5. Búsqueda de tareas",
-      description: "Usa el campo de búsqueda para encontrar rápidamente tareas existentes.",
-      image:"/assets/images/onboarding/paso5.png"
-    }
-  ];
+
+   //ahora steps viene de la constante 
+  steps = this.copy.steps
 
   nextStep() {
     if (this.currentStep < this.steps.length - 1) {
