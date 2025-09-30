@@ -47,11 +47,14 @@
       <div *ngIf="isOpen" class="md:hidden px-2 pt-2 pb-3 space-y-1">
         <a routerLink="/" routerLinkActive="bg-indigo-600"
         [routerLinkActiveOptions]="{ exact: true }"
-          class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-500">Home</a>
+        (click)="isOpen = false"
+          class="block px-3 py-2 rounded-md text-base font-normal text-white hover:bg-indigo-500">Home</a>
         <a routerLink="/onboarding" routerLinkActive="bg-indigo-600"
-          class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-500">Onboarding</a>
+        (click)="isOpen = false"
+          class="block px-3 py-2 rounded-md text-base font-normal text-white hover:bg-indigo-500">Onboarding</a>
         <a routerLink="/tasks" routerLinkActive="bg-indigo-600"
-          class="block px-3 py-2 rounded-md text-base font-medium text-white hover:bg-indigo-500">Tareas</a>
+        (click)="isOpen = false"
+          class="block px-3 py-2 rounded-md text-base font-normal text-white hover:bg-indigo-500">Tareas</a>
       </div>
 
 </nav>
