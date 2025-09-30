@@ -9,7 +9,7 @@
               backdrop-blur shadow-sm p-4 md:p-8 space-y-4">
     <!-- Título -->
     <h2 class="text-2xl font-semibold text-center text-slate-900 dark:text-white">
-    Lista de tareas
+    {{copy.hero.title}}
     </h2>
 
 
@@ -20,8 +20,8 @@
           <!-- Input de búsqueda -->
           <!-- FormControl independiente del FormGrpup. Este primero sera para busquedas y el segundo para alta de tareas-->
           <!-- Usamos formControl para enlazar el input con el FormControl 'search' definido en el componente -->
-          <label for="task-search" class="sr-only">Buscar tareas</label>
-            <input id="task-search" type="search" [formControl]="search" placeholder="Buscar tareas..." autocomplete="off"
+          <label for="task-search" class="sr-only">{{copy.search.label}}</label>
+            <input id="task-search" type="search" [formControl]="search" placeholder="{{copy.search.placeholder}}" autocomplete="off"
                   class="w-full max-w-md rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm placeholder:text-slate-400 
                   focus:border-transparent focus:ring-2 focus:ring-indigo-500/60" />
           
@@ -45,7 +45,7 @@
     <!-- Contenedor flex para input + botón -->
     <div class="flex items-center space-x-2 max-w-md">
       <!-- Input -->
-      <input type="text" formControlName="title" placeholder="Escribe aquí..." 
+      <input type="text" formControlName="title" placeholder="{{copy.form.input.placeholder}}" 
         class="flex-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 
               placeholder:text-slate-400 
               focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60 
@@ -57,18 +57,18 @@
       <!-- Botón Add -->
       <button type="submit" [disabled]="form.invalid"
         class="btn-indigo disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
-        Añadir
+        {{copy.form.button.add}}
       </button>
     </div>
 
         <!-- Mensajes de error -->
       <p id="title-required" role="alert" class="mt-1 text-sm text-red-600"
         *ngIf="form.get('title')?.touched && form.get('title')?.hasError('required')">
-        El título es obligatorio.
+        {{ copy.form.errors.required }}
       </p>
       <p id="title-min" role="alert" class="mt-1 text-sm text-red-600"
         *ngIf="form.get('title')?.touched && form.get('title')?.hasError('minlength')">
-        Mínimo 3 caracteres.
+        {{ copy.form.errors.minlength }}
       </p>
   </form>
 
@@ -97,7 +97,7 @@
                 hover:bg-rose-400 active:bg-rose-700 cursor-pointer
                 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500 
                 disabled:opacity-50"
-          aria-label="Delete task">
+          [attr.aria-label]="copy.list.deleteTaskAria">
           
           <!-- Icono papelera -->
           <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -110,7 +110,7 @@
     
     
     <ng-template #noMatches>
-      <p class="mt-4 text-slate-400">No hay coincidencias para “{{ search.value }}”.</p>
+      <p class="mt-4 text-slate-400">{{ copy.list.noMatches.replace('{{ search }}', search.value) }}”.</p>
     </ng-template>
     </div>
 

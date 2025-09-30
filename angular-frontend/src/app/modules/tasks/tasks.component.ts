@@ -14,6 +14,9 @@ import { RouterModule } from '@angular/router';
 import { ToastService } from '../../shared/services/toast.service';
 
 
+//import del copy
+import { TASKS_COPY } from './constants/tasks.copy';
+
 
 @Component({
   selector: 'app-tasks',
@@ -22,11 +25,15 @@ import { ToastService } from '../../shared/services/toast.service';
   styleUrls: ['./tasks.component.css']
 })
 export class TasksComponent implements OnInit {
+
+readonly copy = TASKS_COPY; // <-- Aquí exponemos los textos a la plantilla
+
   tasks: Task[] = [];
 
+  
   //Definimos FormGroup en el constructor usando FormBuilder para formularios reactivos
   //Esto crea un formulario reactivo con un control llamado title que es requerido y con mínimo 3 caracteres
-    form: FormGroup;
+  form: FormGroup;
 
     constructor(private taskService: TaskService, private fb: FormBuilder,  private toastService: ToastService ) {
       this.form = this.fb.group({
@@ -37,10 +44,10 @@ export class TasksComponent implements OnInit {
 
 
  
-      //estado para el control de busqueda
-        search = new FormControl('', { nonNullable: true });
-        allTasks: Task[] = [];
-        filteredTasks: Task[] = [];
+  //estado para el control de busqueda
+  search = new FormControl('', { nonNullable: true });
+  allTasks: Task[] = [];
+  filteredTasks: Task[] = [];
   
 
 
@@ -108,7 +115,7 @@ export class TasksComponent implements OnInit {
 
     // 🔔 Disparar toast
     this.toastService.show({
-      message: 'Tarea creada con éxito',
+      message: this.copy.toast.taskCreated,
       type: 'success',
       duration: 5000 // 5 segundos
     });
@@ -133,7 +140,7 @@ export class TasksComponent implements OnInit {
 
      // 🔔 Disparar toast de éxito
     this.toastService.show({
-      message: 'Tarea eliminada definitivamente',
+      message: this.copy.toast.taskDeleted,
       type: 'success',
       duration: 5000
     });

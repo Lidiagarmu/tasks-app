@@ -1,6 +1,6 @@
 /**
  * Archivo de constantes para la vista Tasks
- * Formato: objeto plano agrupado por secciones (hero, form, list, etc.)
+ * Formato: objeto plano agrupado por secciones (hero, search, form, list)
  * Solo contiene strings o pequeños objetos, sin lógica.
  */
 
@@ -15,7 +15,6 @@ export const TASKS_COPY = {
   form: {
     input: {
       placeholder: 'Escribe aquí...',
-      ariaInvalid: 'true',
       ariaDescribedBy: 'title-required title-min'
     },
     errors: {
@@ -29,5 +28,9 @@ export const TASKS_COPY = {
   list: {
     noMatches: 'No hay coincidencias para “{{ search }}”.',
     deleteTaskAria: 'Eliminar tarea'
+  },
+  toast: {
+    taskCreated: 'Tarea creada con éxito',
+    taskDeleted: 'Tarea eliminada definitivamente'
   }
 };
