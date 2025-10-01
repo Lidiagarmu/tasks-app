@@ -52,6 +52,7 @@ class TaskController extends AbstractController
         return $this->json(['message' => 'Task deleted']);
     }
 
+
     #[Route('/{id}', name: 'update_task', methods: ['PUT'])]
     public function update($id, Request $request, EntityManagerInterface $em): JsonResponse
     {
@@ -73,4 +74,27 @@ class TaskController extends AbstractController
             'completed' => $task->getCompleted()
         ]);
     }
+
+            #[Route('/complete-all', name: 'complete_all_tasks', methods: ['PUT'])]
+    public function completeAll(EntityManagerInterface $em): JsonResponse
+    {
+        $tasks = $em->getRepository(Task::class)->findAll();
+
+        foreach ($tasks as $task) {
+            $task->setCompleted(true);
+        }
+
+        $em->flush();
+
+        $data = array_map(fn($task) => [
+            'id' => $task->getId(),
+            'title' => $task->getTitle(),
+            'completed' => $task->getCompleted()
+        ], $tasks);
+
+        return $this->json($data);
+    }
+
+
+
 }
