@@ -61,6 +61,22 @@ class TaskController extends AbstractController
         return $this->json($data);
     }
 
+        #[Route('/ordered', name: 'list_tasks_ordered', methods: ['GET'])]
+        public function listOrdered(Request $request, EntityManagerInterface $em): JsonResponse
+        {
+                $order = $request->query->get('order', 'ASC'); // por defecto ASC
+                $tasks = $em->getRepository(Task::class)->findAllOrderedById($order);
+
+                $data = array_map(fn($task) => [
+                    'id' => $task->getId(),
+                    'title' => $task->getTitle(),
+                    'completed' => $task->getCompleted()
+                ], $tasks);
+
+                return $this->json($data);
+        }
+
+
 
     #[Route('/{id}', name: 'delete_task', methods: ['DELETE'])]
     public function delete($id, EntityManagerInterface $em): JsonResponse

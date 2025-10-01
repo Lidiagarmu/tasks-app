@@ -40,4 +40,21 @@ class TaskRepository extends ServiceEntityRepository
     //            ->getOneOrNullResult()
     //        ;
     //    }
+
+
+    // NUEVO MÉTODO para que devuelva las tareas ordenadas
+    public function findAllOrderedById(string $order = 'ASC'): array
+{
+    $order = strtoupper($order);
+    if (!in_array($order, ['ASC', 'DESC'])) {
+        $order = 'ASC'; // valor por defecto
+    }
+
+    return $this->createQueryBuilder('t')
+        ->orderBy('t.id', $order)
+        ->getQuery()
+        ->getResult();
+}
+
+
 }
