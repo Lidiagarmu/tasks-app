@@ -16,6 +16,14 @@ export class TaskService {
     return this.http.get<Task[]>(this.apiUrl);
   }
 
+
+  //NUEVO
+   getOrderedTasks(order: 'ASC' | 'DESC'): Observable<Task[]> {
+    return this.http.get<Task[]>(`${this.apiUrl}/ordered?order=${order}`);
+  }
+
+  
+
   addTask(task: Task): Observable<Task> {
     return this.http.post<Task>(this.apiUrl, task);
   }

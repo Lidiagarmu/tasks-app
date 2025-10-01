@@ -32,7 +32,7 @@ readonly copy = TASKS_COPY; // <-- Aquí exponemos los textos a la plantilla
 
   
   //Definimos FormGroup en el constructor usando FormBuilder para formularios reactivos
-  //Esto crea un formulario reactivo con un control llamado title que es requerido y con mínimo 3 caracteres
+  //estado: Esto crea un formulario reactivo con un control llamado title que es requerido y con mínimo 3 caracteres
   form: FormGroup;
 
     constructor(private taskService: TaskService, private fb: FormBuilder,  private toastService: ToastService ) {
@@ -44,7 +44,7 @@ readonly copy = TASKS_COPY; // <-- Aquí exponemos los textos a la plantilla
 
 
  
-  //estado para el control de busqueda
+  //estados para el control de busqueda
   search = new FormControl('', { nonNullable: true });
   allTasks: Task[] = [];
   filteredTasks: Task[] = [];
@@ -71,7 +71,7 @@ readonly copy = TASKS_COPY; // <-- Aquí exponemos los textos a la plantilla
 
   //Nuevo loadTasks que guarda todas las tareas y aplica el filtro y metodo applyFilter
   loadTasks() {
-  this.taskService.getTasks().subscribe(tasks => {
+  this.taskService.getOrderedTasks(this.order).subscribe(tasks => {
     this.allTasks = tasks;
     this.applyFilter(this.search.value.trim().toLowerCase());
   });
@@ -154,6 +154,21 @@ readonly copy = TASKS_COPY; // <-- Aquí exponemos los textos a la plantilla
   trackById(_index: number, task: Task): number {
   return task.id;
 }
+
+    //estado para el orden
+    order: 'ASC' | 'DESC' = 'ASC'; // estado inicial
+
+    //nuevo metodo
+    toggleOrder(): void {
+      // Alterna entre ASC y DESC
+      this.order = this.order === 'ASC' ? 'DESC' : 'ASC';
+
+      this.taskService.getOrderedTasks(this.order).subscribe(tasks => {
+        this.allTasks = tasks;
+        this.applyFilter(this.search.value.trim().toLowerCase());
+      });
+    }
+
 
 }
 

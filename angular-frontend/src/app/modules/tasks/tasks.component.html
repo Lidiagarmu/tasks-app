@@ -75,6 +75,27 @@
     <!-- FIN FORMULARIO REACTIVO -->
 
 
+    <!-- BOTÓN ORDENAR -->
+    <div class="flex justify-items-start mb-3">
+        <button (click)="toggleOrder()"
+          class="p-2 rounded-full bg-indigo-600 text-white shadow hover:bg-indigo-500 transition"
+          [attr.aria-label]="'Ordenar ' + order"
+          title="Ordenar por {{ order === 'ASC' ? 'ascendente' : 'descendente' }}">
+          
+          <!-- Icono sort -->
+          <svg xmlns="http://www.w3.org/2000/svg"
+              width="24" height="24" viewBox="0 0 24 24"
+              [ngStyle]="{ 'transform': order === 'ASC' ? 'rotate(0deg)' : 'rotate(180deg)' }"
+              style="transition: transform 0.2s ease-in-out; fill: white;">
+            <path d="M8 16H4l6 6V2H8zm6-11v17h2V8h4l-6-6z"></path>
+          </svg>
+        </button>
+     </div>
+
+
+
+
+
 
 
     <!-- LISTA DE TAREAS FILTRADA -->
