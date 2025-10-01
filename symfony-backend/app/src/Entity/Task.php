@@ -19,6 +19,19 @@ class Task
     #[ORM\Column(length: 255, nullable: true)]
     private ?string $completed = null;
 
+
+    //NUEVO CAMPO createdAt PARA LA ENTIDAD
+    #[ORM\Column(type: 'datetime_immutable')]
+    private ?\DateTimeImmutable $createdAt = null;
+
+
+    public function __construct()
+    {
+        // Se asigna la fecha automáticamente en UTC
+        $this->createdAt = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
+    }
+
+
     public function getId(): ?int
     {
         return $this->id;
@@ -47,4 +60,13 @@ class Task
 
         return $this;
     }
+
+
+     // Getter del nuevo campo
+    public function getCreatedAt(): ?\DateTimeImmutable
+    {
+        return $this->createdAt;
+    }
+
+
 }

@@ -19,7 +19,8 @@ class TaskController extends AbstractController
         $data = array_map(fn($task) => [
             'id' => $task->getId(),
             'title' => $task->getTitle(),
-            'completed' => $task->getCompleted()
+            'completed' => $task->getCompleted(),
+            'createdAt' => $task->getCreatedAt()->format('c')
         ], $tasks);
         return $this->json($data);
     }
@@ -36,7 +37,8 @@ class TaskController extends AbstractController
         return $this->json([
             'id' => $task->getId(),
             'title' => $task->getTitle(),
-            'completed' => $task->getCompleted()
+            'completed' => $task->getCompleted(),
+            'createdAt' => $task->getCreatedAt()->format('c')
         ]);
     }
 
@@ -55,7 +57,8 @@ class TaskController extends AbstractController
         $data = array_map(fn($task) => [
             'id' => $task->getId(),
             'title' => $task->getTitle(),
-            'completed' => $task->getCompleted()
+            'completed' => $task->getCompleted(),
+            'createdAt' => $task->getCreatedAt()->format('c')
         ], $tasks);
 
         return $this->json($data);
@@ -70,7 +73,8 @@ class TaskController extends AbstractController
                 $data = array_map(fn($task) => [
                     'id' => $task->getId(),
                     'title' => $task->getTitle(),
-                    'completed' => $task->getCompleted()
+                    'completed' => $task->getCompleted(),
+                    'createdAt' => $task->getCreatedAt()->format('c')
                 ], $tasks);
 
                 return $this->json($data);
@@ -110,7 +114,8 @@ class TaskController extends AbstractController
         return $this->json([
             'id' => $task->getId(),
             'title' => $task->getTitle(),
-            'completed' => $task->getCompleted()
+            'completed' => $task->getCompleted(),
+            'createdAt' => $task->getCreatedAt()->format('c')
         ]);
     }
 
