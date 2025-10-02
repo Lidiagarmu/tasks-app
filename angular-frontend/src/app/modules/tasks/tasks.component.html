@@ -41,35 +41,57 @@
 
     <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-2">
 
+    
+  <!-- Contenedor tipo tarjeta para input tarea + fecha + hora +  botón Añadir + mensajes error -->
+  <div class="flex items-center space-x-2 max-w-md p-4 bg-white border border-slate-300 rounded-lg shadow-sm dark:bg-slate-900 dark:border-slate-700">
 
-    <!-- Contenedor flex para input + botón -->
-    <div class="flex items-center space-x-2 max-w-md">
-      <!-- Input -->
-      <input type="text" formControlName="title" placeholder="{{copy.form.input.placeholder}}" 
-        class="flex-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 
-              placeholder:text-slate-400 
-              focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60 
-              dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100
-              outline-none"
-        [attr.aria-invalid]="form.get('title')?.invalid ? 'true' : 'false'"
-        [attr.aria-describedby]="'title-required title-min'" />
+          <!-- Input de tarea-->
+          <input type="text" formControlName="title" placeholder="{{copy.form.input.placeholder}}" 
+            class="flex-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 
+                  placeholder:text-slate-400 
+                  focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60 
+                  dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100
+                  outline-none"
+            [attr.aria-invalid]="form.get('title')?.invalid ? 'true' : 'false'"
+            [attr.aria-describedby]="'title-required title-min'" />
 
-      <!-- Botón Add -->
-      <button type="submit" [disabled]="form.invalid"
-        class="btn-indigo disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
-        {{copy.form.button.add}}
-      </button>
+
+          <div class="flex gap-3">
+              <!-- Input solo fecha (calendario) -->
+              <div class="relative">
+                <input 
+                  type="date" 
+                  formControlName="dueDate" 
+                  class="appearance-none w-10 h-10 border border-slate-300 rounded-lg bg-white cursor-pointer" />
+              </div>
+
+              <!-- Input solo hora -->
+              <input 
+                type="time" 
+                formControlName="dueTime" 
+                class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm cursor-pointer" />
+            </div>
+
+
+              <!-- Botón Add -->
+              <button type="submit" [disabled]="form.invalid"
+                class="btn-indigo disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+                {{copy.form.button.add}}
+              </button>
+
+        
+              <!-- Mensajes de error -->
+            <p id="title-required" role="alert" class="mt-1 text-sm text-red-600"
+              *ngIf="form.get('title')?.touched && form.get('title')?.hasError('required')">
+              {{ copy.form.errors.required }}
+            </p>
+            <p id="title-min" role="alert" class="mt-1 text-sm text-red-600"
+              *ngIf="form.get('title')?.touched && form.get('title')?.hasError('minlength')">
+              {{ copy.form.errors.minlength }}
+            </p>
+
     </div>
-
-        <!-- Mensajes de error -->
-      <p id="title-required" role="alert" class="mt-1 text-sm text-red-600"
-        *ngIf="form.get('title')?.touched && form.get('title')?.hasError('required')">
-        {{ copy.form.errors.required }}
-      </p>
-      <p id="title-min" role="alert" class="mt-1 text-sm text-red-600"
-        *ngIf="form.get('title')?.touched && form.get('title')?.hasError('minlength')">
-        {{ copy.form.errors.minlength }}
-      </p>
+  
   </form>
 
     <!-- FIN FORMULARIO REACTIVO -->

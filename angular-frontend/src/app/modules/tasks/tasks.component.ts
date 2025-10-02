@@ -14,6 +14,9 @@ import { ToastService } from '../../shared/services/toast.service';
 import { TASKS_COPY } from './constants/tasks.copy';
 
 
+
+
+
 @Component({
   selector: 'app-tasks',
   imports: [CommonModule, RouterModule, ReactiveFormsModule],
@@ -53,7 +56,8 @@ export class TasksComponent implements OnInit {
      ) {
       // Inicialización del formulario
       this.form = this.fb.group({
-        title: ['', [Validators.required, Validators.minLength(3)]]
+        title: ['', [Validators.required, Validators.minLength(3)]],
+        dueDate: ['', Validators.required], // nuevo campo
       });
     }
      //Fin definicion formulario reactivo
@@ -177,6 +181,10 @@ export class TasksComponent implements OnInit {
   trackById(_index: number, task: Task): number {
   return task.id;
 }
+
+
+
+
 
 
 }
