@@ -63,16 +63,16 @@
 
       <!-- Links en móvil -->
       <div *ngIf="isOpen" class="md:hidden px-2 pt-2 pb-3 space-y-1">
-        <a routerLink="/" routerLinkActive="bg-indigo-600"
+        <a routerLink="/" routerLinkActive="bg-indigo-500"
         [routerLinkActiveOptions]="{ exact: true }"
         (click)="isOpen = false"
-          class="block px-3 py-2 rounded-md text-base font-normal text-white hover:bg-indigo-500">Home</a>
-        <a routerLink="/onboarding" routerLinkActive="bg-indigo-600"
+          class="block px-3 py-2 rounded-md text-base font-normal text-white hover:bg-indigo-300">Home</a>
+        <a routerLink="/onboarding" routerLinkActive="bg-indigo-500"
         (click)="isOpen = false"
-          class="block px-3 py-2 rounded-md text-base font-normal text-white hover:bg-indigo-500">Onboarding</a>
-        <a routerLink="/tasks" routerLinkActive="bg-indigo-600"
+          class="block px-3 py-2 rounded-md text-base font-normal text-white hover:bg-indigo-300">Onboarding</a>
+        <a routerLink="/tasks" routerLinkActive="bg-indigo-500"
         (click)="isOpen = false"
-          class="block px-3 py-2 rounded-md text-base font-normal text-white hover:bg-indigo-500">Tareas</a>
+          class="block px-3 py-2 rounded-md text-base font-normal text-white hover:bg-indigo-300">Tareas</a>
       </div>
 
 </nav>

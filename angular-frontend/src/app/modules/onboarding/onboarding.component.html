@@ -5,7 +5,7 @@
 
   
   <article class="bg-white/10 backdrop-blur-md rounded-xl p-8 shadow-lg max-w-2xl w-full relative
-         h-[500px] flex flex-col justify-center">
+         min-h-[500px] flex flex-col justify-center">
 
 
          
@@ -13,7 +13,7 @@
     <div *ngFor="let step of steps; let i = index">
       <div *ngIf="i === currentStep" class="space-y-6 text-center">
 
-            <h2 class="text-2xl font-bold">
+            <h2 class="text-xl sm:text-2xl font-bold">
             {{ step.title }}
             </h2>
 
