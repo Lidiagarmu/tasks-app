@@ -121,7 +121,7 @@ export class TasksComponent implements OnInit {
     id: 0,
     title: this.form.value.title,
     completed: false,
-    dueDate: this.form.value.dueDate,
+    dueDateTime: this.form.value.dueDateTime,
   };
 
   // Llamamos al servicio para agregar la tarea

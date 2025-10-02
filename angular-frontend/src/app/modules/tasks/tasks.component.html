@@ -104,8 +104,22 @@
         class="btn-indigo px-4 py-2 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
         {{copy.form.button.add}}
       </button>
-
+      
     </div>
+
+
+     <!-- Mensajes de error de Fecha y Hora -->
+    <div class="space-y-1">
+    <p *ngIf="form.get('dueDate')?.touched && form.get('dueDate')?.hasError('required')" class="text-red-600 text-sm">
+       La fecha es obligatoria.
+    </p>
+    <p *ngIf="form.get('dueTime')?.touched && form.get('dueTime')?.hasError('required')" class="text-red-600 text-sm">
+      La hora es obligatoria.
+    </p>
+    </div>
+
+
+
   </div>
 </form>
 
@@ -148,7 +162,7 @@
 
         <!--NUEVOOOO EN LA LISTA-->
         <span class="text-sm text-slate-500 ml-2">
-          (vence: {{ task.dueDate | date:'short' }})
+          (vence: {{ task.dueDateTime | date:'short' }})
         </span>
 
 
