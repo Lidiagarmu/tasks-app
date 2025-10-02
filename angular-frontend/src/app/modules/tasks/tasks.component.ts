@@ -143,7 +143,6 @@ export class TasksComponent implements OnInit {
     });
 
 
-
   });
 }
   //Fin metodo onSubmit() para usar formularios reactivos
