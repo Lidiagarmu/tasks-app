@@ -119,6 +119,10 @@ class TaskController extends AbstractController
         if (isset($params['completed'])) {
             $task->setCompleted($params['completed']);
         }
+            if (isset($params['dueDateTime'])) {
+        $task->setDueDateTime(new \DateTimeImmutable($params['dueDateTime']));
+        }
+
         $em->flush();
         return $this->json([
             'id' => $task->getId(),
