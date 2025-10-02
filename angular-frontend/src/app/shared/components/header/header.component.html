@@ -32,14 +32,32 @@
 
       <!-- Links en escritorio -->
           <div class="hidden md:flex space-x-8">
-            <a routerLink="/" routerLinkActive="text-indigo-400"
-            [routerLinkActiveOptions]="{ exact: true }"
-              class="text-white hover:text-indigo-300 font-medium transition">Home</a>
-            <a routerLink="/onboarding" routerLinkActive="text-indigo-400"
-              class="text-white hover:text-indigo-300 font-medium transition">Onboarding</a>
-            <a routerLink="/tasks" routerLinkActive="text-indigo-400"
-              class="text-white hover:text-indigo-300 font-medium transition">Tareas</a>
-          </div>
+              <a 
+                routerLink="/" 
+                routerLinkActive #home="routerLinkActive"
+                [routerLinkActiveOptions]="{ exact: true }"
+                class="font-medium transition hover:text-indigo-300"
+                [ngClass]="home.isActive ? 'text-indigo-300' : 'text-white'">
+                Home
+              </a>
+
+              <a 
+                routerLink="/onboarding" 
+                routerLinkActive #onboarding="routerLinkActive"
+                class="font-medium transition hover:text-indigo-300"
+                [ngClass]="onboarding.isActive ? 'text-indigo-400' : 'text-white'">
+                Onboarding
+              </a>
+
+              <a 
+                routerLink="/tasks" 
+                routerLinkActive #tasks="routerLinkActive"
+                class="font-medium transition hover:text-indigo-300"
+                [ngClass]="tasks.isActive ? 'text-indigo-400' : 'text-white'">
+                Tareas
+              </a>
+            </div>
+
         </div>
       </div>
 

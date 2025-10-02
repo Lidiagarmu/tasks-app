@@ -25,7 +25,7 @@ export class TasksComponent implements OnInit {
   //ESTADOS
 
   // 📌 Textos de copy
-  readonly copy = TASKS_COPY; // <-- Aquí exponemos los textos a la plantilla
+  readonly copy = TASKS_COPY; // <-- Aquí exponemos en una constante los textos a la plantilla
 
   // 📌 Estados de tareas
   tasks: Task[] = [];
@@ -74,7 +74,7 @@ export class TasksComponent implements OnInit {
     )
     .subscribe(q => this.applyFilter(q));
 }
-  //Fin nuevo ngOnInit
+  //Fin ngOnInit
 
 
 
@@ -99,7 +99,6 @@ export class TasksComponent implements OnInit {
     this.filteredTasks = this.allTasks.filter(t => t.title.toLowerCase().includes(q));
   }
  
-
 
   //método para manejar el envío del formulario
   onSubmit(): void {
@@ -138,12 +137,12 @@ export class TasksComponent implements OnInit {
   //Fin metodo onSubmit() para usar formularios reactivos
 
   
-
   //método para marcar/desmarcar tarea como completada (revertir su estado)
   toggleTask(task: Task): void {
     task.completed = !task.completed;
     this.taskService.updateTask(task).subscribe(() => this.loadTasks());
   }
+
 
   //método para eliminar tarea
   deleteTask(id: number): void {
@@ -160,13 +159,6 @@ export class TasksComponent implements OnInit {
   }
 
 
-  //método para optimizar ngFor
-  //le dices a Angular cómo identificar cada elemento (usualmente con un id) para evitar renderizar toda la lista cada vez que cambia
-  trackById(_index: number, task: Task): number {
-  return task.id;
-}
-
-
   //método para ordenar tareas ASC/DESC por su id
   toggleOrder(): void {
     // Alterna entre ASC y DESC
@@ -177,6 +169,14 @@ export class TasksComponent implements OnInit {
     this.applyFilter(this.search.value.trim().toLowerCase());
       });
     }
+
+
+
+  //método para optimizar ngFor
+  //le dices a Angular cómo identificar cada elemento (usualmente con un id) para evitar renderizar toda la lista cada vez que cambia
+  trackById(_index: number, task: Task): number {
+  return task.id;
+}
 
 
 }
