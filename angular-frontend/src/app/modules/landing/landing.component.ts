@@ -6,8 +6,7 @@ import { LANDING_COPY } from './constants/landing.copy';
 @Component({
   selector: 'app-landing',
   imports: [RouterModule],
-  templateUrl: './landing.component.html',
-  styleUrl: './landing.component.css'
+  templateUrl: './landing.component.html'
 })
 export class LandingComponent {
    // Exponemos las constantes a la plantilla

@@ -7,8 +7,7 @@ import { ONBOARDING_COPY } from './constants/onboarding.copy';
 @Component({
   selector: 'app-onboarding',
   imports: [CommonModule, RouterModule],
-  templateUrl: './onboarding.component.html',
-  styleUrl: './onboarding.component.css'
+  templateUrl: './onboarding.component.html'
 })
 export class OnboardingComponent {
 

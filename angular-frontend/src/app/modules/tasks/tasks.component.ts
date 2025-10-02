@@ -21,8 +21,7 @@ import { TASKS_COPY } from './constants/tasks.copy';
 @Component({
   selector: 'app-tasks',
   imports: [CommonModule, RouterModule, ReactiveFormsModule],
-  templateUrl: './tasks.component.html',
-  styleUrls: ['./tasks.component.css']
+  templateUrl: './tasks.component.html'
 })
 export class TasksComponent implements OnInit {
 
