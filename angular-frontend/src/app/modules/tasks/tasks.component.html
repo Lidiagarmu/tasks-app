@@ -160,10 +160,10 @@
           {{ task.title }}
         </span>
 
-        <!--NUEVOOOO EN LA LISTA-->
-        <span class="text-sm text-slate-500 ml-2">
-          (vence: {{ task.dueDateTime | date:'short' }})
-        </span>
+       <span class="text-sm text-slate-500 ml-2" *ngIf="task.dueDateTime">
+  (vence: {{ task.dueDateTime | date:'short' }})
+</span>
+
 
 
         <!-- Botón eliminar -->
