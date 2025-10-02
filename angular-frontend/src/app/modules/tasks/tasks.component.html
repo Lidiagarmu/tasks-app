@@ -37,62 +37,78 @@
       
 
         
-    <!-- FORMULARIO REACTIVO  input campo de texto + mensajes de error + botón-->
+    <!-- FORMULARIO REACTIVO -->
+<!-- FORMULARIO REACTIVO -->
+<form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-2 max-w-md mx-auto">
 
-    <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-2">
+  <!-- Contenedor tipo tarjeta -->
+  <div class="p-4 bg-white border border-slate-300 rounded-lg shadow-sm dark:bg-slate-900 dark:border-slate-700 space-y-3">
 
-    
-  <!-- Contenedor tipo tarjeta para input tarea + fecha + hora +  botón Añadir + mensajes error -->
-  <div class="flex items-center space-x-2 max-w-md p-4 bg-white border border-slate-300 rounded-lg shadow-sm dark:bg-slate-900 dark:border-slate-700">
+    <!-- Input de tarea (fila 1) -->
+    <input type="text" formControlName="title" placeholder="{{copy.form.input.placeholder}}" 
+      class="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 
+             placeholder:text-slate-400 
+             focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60 
+             dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100 outline-none"
+      [attr.aria-invalid]="form.get('title')?.invalid ? 'true' : 'false'"
+      [attr.aria-describedby]="'title-required title-min'" />
 
-          <!-- Input de tarea-->
-          <input type="text" formControlName="title" placeholder="{{copy.form.input.placeholder}}" 
-            class="flex-1 w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 
-                  placeholder:text-slate-400 
-                  focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60 
-                  dark:bg-slate-900 dark:border-slate-700 dark:text-slate-100
-                  outline-none"
-            [attr.aria-invalid]="form.get('title')?.invalid ? 'true' : 'false'"
-            [attr.aria-describedby]="'title-required title-min'" />
+    <!-- Mensajes de error -->
+    <div class="space-y-1">
+      <p id="title-required" role="alert" class="text-sm text-red-600"
+         *ngIf="form.get('title')?.touched && form.get('title')?.hasError('required')">
+        {{ copy.form.errors.required }}
+      </p>
+      <p id="title-min" role="alert" class="text-sm text-red-600"
+         *ngIf="form.get('title')?.touched && form.get('title')?.hasError('minlength')">
+        {{ copy.form.errors.minlength }}
+      </p>
+    </div>
 
+    <!-- Fila 2: fecha + hora + botón Añadir -->
+    <div class="flex items-center gap-2">
 
-          <div class="flex gap-3">
-              <!-- Input solo fecha (calendario) -->
-              <div class="relative">
-                <input 
-                  type="date" 
-                  formControlName="dueDate" 
-                  class="appearance-none w-10 h-10 border border-slate-300 rounded-lg bg-white cursor-pointer" />
-              </div>
+         <!--Fecha-->
+        <div class="relative flex items-center flex-1">
+            <input type="date" formControlName="dueDate"
+              class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900
+                    focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60
+                    dark:bg-slate-900 dark:border-slate-700 dark:text-slate-400 cursor-text" />
+            <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5 text-slate-400 absolute right-2 pointer-events-none"
+                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
 
-              <!-- Input solo hora -->
-              <input 
-                type="time" 
-                formControlName="dueTime" 
-                class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm cursor-pointer" />
-            </div>
+      
+          <!-- Hora -->
+          <div class="relative flex items-center flex-1">
+            <input type="time" formControlName="dueTime"
+              class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900
+                    focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60
+                    dark:bg-slate-900 dark:border-slate-700 dark:text-slate-400 cursor-text" />
+            <svg xmlns="http://www.w3.org/2000/svg"
+                class="w-5 h-5 text-slate-400 absolute right-2 pointer-events-none"
+                fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+          </div>
+       
+      
 
-
-              <!-- Botón Add -->
-              <button type="submit" [disabled]="form.invalid"
-                class="btn-indigo disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
-                {{copy.form.button.add}}
-              </button>
-
-        
-              <!-- Mensajes de error -->
-            <p id="title-required" role="alert" class="mt-1 text-sm text-red-600"
-              *ngIf="form.get('title')?.touched && form.get('title')?.hasError('required')">
-              {{ copy.form.errors.required }}
-            </p>
-            <p id="title-min" role="alert" class="mt-1 text-sm text-red-600"
-              *ngIf="form.get('title')?.touched && form.get('title')?.hasError('minlength')">
-              {{ copy.form.errors.minlength }}
-            </p>
+      <!-- Botón Añadir -->
+      <button type="submit" [disabled]="form.invalid"
+        class="btn-indigo px-4 py-2 disabled:opacity-50 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-indigo-500">
+        {{copy.form.button.add}}
+      </button>
 
     </div>
-  
-  </form>
+  </div>
+</form>
+
 
     <!-- FIN FORMULARIO REACTIVO -->
 
@@ -108,7 +124,7 @@
           <svg xmlns="http://www.w3.org/2000/svg"
               width="24" height="24" viewBox="0 0 24 24"
               [ngStyle]="{ 'transform': order === 'ASC' ? 'rotate(0deg)' : 'rotate(180deg)' }"
-              style="transition: transform 0.2s ease-in-out; fill: white;">
+              style="transition: transform 0.2s ease-in-out; fill: white; cursor: pointer;">
             <path d="M8 16H4l6 6V2H8zm6-11v17h2V8h4l-6-6z"></path>
           </svg>
         </button>
@@ -117,11 +133,8 @@
 
 
 
-
-
-
     <!-- LISTA DE TAREAS FILTRADA -->
-     <div class="max-h-80 overflow-y-auto mt-5 pr-2">
+     <div class="max-h-80 overflow-y-auto mt-1 pr-2">
         <ul *ngIf="filteredTasks.length > 0; else noMatches" class="mt-5 divide-y divide-slate-200 space-y-3">
       <li *ngFor="let task of filteredTasks; trackBy: trackById"
           class="flex justify-between items-center p-3 bg-white dark:bg-slate-800 rounded-lg shadow-sm 
@@ -131,6 +144,11 @@
         <span [class.completed]="task.completed" (click)="toggleTask(task)"
           class="text-slate-700 dark:text-slate-100 cursor-pointer text-base leading-relaxed">
           {{ task.title }}
+        </span>
+
+        <!--NUEVOOOO EN LA LISTA-->
+        <span class="text-sm text-slate-500 ml-2">
+          (vence: {{ task.dueDate | date:'short' }})
         </span>
 
 

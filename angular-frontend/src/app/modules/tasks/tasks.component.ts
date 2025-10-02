@@ -58,6 +58,7 @@ export class TasksComponent implements OnInit {
       this.form = this.fb.group({
         title: ['', [Validators.required, Validators.minLength(3)]],
         dueDate: ['', Validators.required], // nuevo campo
+        dueTime: ['', Validators.required] // nuevo campo 
       });
     }
      //Fin definicion formulario reactivo
@@ -109,11 +110,18 @@ export class TasksComponent implements OnInit {
   // No hacer nada si el formulario es inválido
   if (this.form.invalid) return;
 
+
+  const date = this.form.value.dueDate; // '2025-10-02'
+  const time = this.form.value.dueTime; // '14:30'
+  // Combinar en formato ISO local: '2025-10-02T14:30'
+  const dueDateTime = `${date}T${time}`;
+
   // Creamos la nueva tarea usando el valor del FormGroup
   const newTask: Task = {
     id: 0,
     title: this.form.value.title,
-    completed: false
+    completed: false,
+    dueDate: this.form.value.dueDate,
   };
 
   // Llamamos al servicio para agregar la tarea
@@ -181,6 +189,7 @@ export class TasksComponent implements OnInit {
   trackById(_index: number, task: Task): number {
   return task.id;
 }
+
 
 
 
