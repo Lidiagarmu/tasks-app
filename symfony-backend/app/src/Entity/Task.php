@@ -35,17 +35,6 @@ class Task
         $this->createdAt = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
     }
 
-    //PARA EL NUEVO CAMPO dueDateTime
-                public function getDueDateTime(): ?\DateTimeInterface
-            {
-                return $this->dueDateTime;
-            }
-
-            public function setDueDateTime(?\DateTimeInterface $dueDateTime): static
-            {
-                $this->dueDateTime = $dueDateTime;
-                return $this;
-            }
 
 
     public function getId(): ?int
@@ -78,11 +67,24 @@ class Task
     }
 
 
-     // Getter del nuevo campo
+     // Getter del nuevo campo createAt
     public function getCreatedAt(): ?\DateTimeImmutable
     {
         return $this->createdAt;
     }
+
+
+    // SETTER Y GETTER PARA EL NUEVO CAMPO dueDateTime
+                public function getDueDateTime(): ?\DateTimeInterface
+            {
+                return $this->dueDateTime;
+            }
+
+            public function setDueDateTime(?\DateTimeInterface $dueDateTime): static
+            {
+                $this->dueDateTime = $dueDateTime;
+                return $this;
+            }
 
 
 }
