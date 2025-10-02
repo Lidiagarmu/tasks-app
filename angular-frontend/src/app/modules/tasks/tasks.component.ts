@@ -6,14 +6,10 @@ import { RouterModule } from '@angular/router';
 
 //importaciones para formularios reactivos
  import { FormBuilder, FormGroup, Validators, ReactiveFormsModule, FormControl } from '@angular/forms';
-
 //importaciones para busqueda y filtrado
  import { startWith, map, debounceTime, distinctUntilChanged } from 'rxjs/operators';
-
  //importacion para notificaciones
 import { ToastService } from '../../shared/services/toast.service';
-
-
 //import del copy
 import { TASKS_COPY } from './constants/tasks.copy';
 
@@ -25,33 +21,48 @@ import { TASKS_COPY } from './constants/tasks.copy';
 })
 export class TasksComponent implements OnInit {
 
-readonly copy = TASKS_COPY; // <-- Aquí exponemos los textos a la plantilla
 
+  //ESTADOS
+
+  // 📌 Textos de copy
+  readonly copy = TASKS_COPY; // <-- Aquí exponemos los textos a la plantilla
+
+  // 📌 Estados de tareas
   tasks: Task[] = [];
-
-  
-  //Definimos FormGroup en el constructor usando FormBuilder para formularios reactivos
-  //estado: Esto crea un formulario reactivo con un control llamado title que es requerido y con mínimo 3 caracteres
+  allTasks: Task[] = [];
+  filteredTasks: Task[] = [];
+  // 📌 Estado de formulario reactivo
   form: FormGroup;
 
-    constructor(private taskService: TaskService, private fb: FormBuilder,  private toastService: ToastService ) {
+  // 📌 Estado para el control de  búsqueda
+  search = new FormControl('', { nonNullable: true });
+
+  // 📌 Estado de orden
+  order: 'ASC' | 'DESC' = 'ASC';
+
+
+
+    // CONSTRUCTOR: solo para inicializaciones que requieren dependencias
+  
+    //Definimos FormGroup en el constructor usando FormBuilder para formularios reactivos
+   //estado: Esto crea un formulario reactivo con un control llamado title que es requerido y con mínimo 3 caracteres
+    constructor(
+      private taskService: TaskService,
+      private fb: FormBuilder, 
+      private toastService: ToastService
+     ) {
+      // Inicialización del formulario
       this.form = this.fb.group({
         title: ['', [Validators.required, Validators.minLength(3)]]
       });
     }
-  //Fin definicion formulario reactivo
-
-
+     //Fin definicion formulario reactivo
  
-  //estados para el control de busqueda
-  search = new FormControl('', { nonNullable: true });
-  allTasks: Task[] = [];
-  filteredTasks: Task[] = [];
+     
+  // MÉTODOS 
+
   
-
-
-
-  //Nuevo ngOnInit con suscripcion al valor del control de busqueda
+  // 🔹 Ciclo de vida
   ngOnInit() {
   this.loadTasks();
   this.search.valueChanges
@@ -68,7 +79,10 @@ readonly copy = TASKS_COPY; // <-- Aquí exponemos los textos a la plantilla
 
 
 
-  //Nuevo loadTasks que guarda todas las tareas y aplica el filtro y metodo applyFilter
+  /// 🔹 Métodos de tareas
+
+
+  //método para cargar las tareas
   loadTasks() {
   this.taskService.getOrderedTasks(this.order).subscribe(tasks => {
     this.allTasks = tasks;
@@ -76,8 +90,7 @@ readonly copy = TASKS_COPY; // <-- Aquí exponemos los textos a la plantilla
   });
 }
 
-
-   //metodo applyFilter para filtrar tareas
+   //método para filtrar tareas
   applyFilter(q: string) {
     if (!q) {
       this.filteredTasks = this.allTasks;
@@ -88,8 +101,7 @@ readonly copy = TASKS_COPY; // <-- Aquí exponemos los textos a la plantilla
  
 
 
-
-//Añadimos metodo onSubmit para manejar el envío del formulario
+  //método para manejar el envío del formulario
   onSubmit(): void {
   // No hacer nada si el formulario es inválido
   if (this.form.invalid) return;
@@ -127,13 +139,13 @@ readonly copy = TASKS_COPY; // <-- Aquí exponemos los textos a la plantilla
 
   
 
-  //metodo toggleTask para marcar/desmarcar tarea como completada (revertir su estado)
+  //método para marcar/desmarcar tarea como completada (revertir su estado)
   toggleTask(task: Task): void {
     task.completed = !task.completed;
     this.taskService.updateTask(task).subscribe(() => this.loadTasks());
   }
 
-  //metodo deleteTask para eliminar tarea
+  //método para eliminar tarea
   deleteTask(id: number): void {
     this.taskService.deleteTask(id).subscribe(() => this.loadTasks());
 
@@ -148,23 +160,21 @@ readonly copy = TASKS_COPY; // <-- Aquí exponemos los textos a la plantilla
   }
 
 
-  //trackBy function para optimizar ngFor
+  //método para optimizar ngFor
   //le dices a Angular cómo identificar cada elemento (usualmente con un id) para evitar renderizar toda la lista cada vez que cambia
   trackById(_index: number, task: Task): number {
   return task.id;
 }
 
-    //estado para el orden
-    order: 'ASC' | 'DESC' = 'ASC'; // estado inicial
 
-    //nuevo metodo
-    toggleOrder(): void {
-      // Alterna entre ASC y DESC
-      this.order = this.order === 'ASC' ? 'DESC' : 'ASC';
+  //método para ordenar tareas ASC/DESC por su id
+  toggleOrder(): void {
+    // Alterna entre ASC y DESC
+    this.order = this.order === 'ASC' ? 'DESC' : 'ASC';
 
-      this.taskService.getOrderedTasks(this.order).subscribe(tasks => {
-        this.allTasks = tasks;
-        this.applyFilter(this.search.value.trim().toLowerCase());
+    this.taskService.getOrderedTasks(this.order).subscribe(tasks => {
+    this.allTasks = tasks;
+    this.applyFilter(this.search.value.trim().toLowerCase());
       });
     }
 
