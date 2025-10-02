@@ -24,12 +24,28 @@ class Task
     #[ORM\Column(type: 'datetime_immutable')]
     private ?\DateTimeImmutable $createdAt = null;
 
+    //NUEVO CAMPO dueDateTime
+    #[ORM\Column(type: 'datetime', nullable: true)]
+    private ?\DateTimeInterface $dueDateTime = null;
+
 
     public function __construct()
     {
         // Se asigna la fecha automáticamente en UTC
         $this->createdAt = new \DateTimeImmutable('now', new \DateTimeZone('UTC'));
     }
+
+    //PARA EL NUEVO CAMPO dueDateTime
+                public function getDueDateTime(): ?\DateTimeInterface
+            {
+                return $this->dueDateTime;
+            }
+
+            public function setDueDateTime(?\DateTimeInterface $dueDateTime): static
+            {
+                $this->dueDateTime = $dueDateTime;
+                return $this;
+            }
 
 
     public function getId(): ?int

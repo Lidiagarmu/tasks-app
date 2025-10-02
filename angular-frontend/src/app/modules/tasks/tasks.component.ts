@@ -114,7 +114,7 @@ export class TasksComponent implements OnInit {
   const date = this.form.value.dueDate; // '2025-10-02'
   const time = this.form.value.dueTime; // '14:30'
   // Combinar en formato ISO local: '2025-10-02T14:30'
-  const dueDateTime = `${date}T${time}`;
+  const dueDateTime = `${date}T${time}:00Z`;
 
   // Creamos la nueva tarea usando el valor del FormGroup
   const newTask: Task = {

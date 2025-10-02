@@ -20,6 +20,7 @@ class TaskController extends AbstractController
             'id' => $task->getId(),
             'title' => $task->getTitle(),
             'completed' => $task->getCompleted(),
+            'dueDateTime' => $task->getDueDateTime()?->format(DATE_ATOM), //NUEVO
             'createdAt' => $task->getCreatedAt()->format('c')
         ], $tasks);
         return $this->json($data);
@@ -32,12 +33,18 @@ class TaskController extends AbstractController
         $task = new Task();
         $task->setTitle($params['title'] ?? 'Untitled');
         $task->setCompleted($params['completed'] ?? false);
+        //NUEVO 
+           if (isset($params['dueDateTime'])) {
+             $task->setDueDateTime(new \DateTimeImmutable($params['dueDateTime']));
+                } 
+        //FIN NUEVO
         $em->persist($task);
         $em->flush();
         return $this->json([
             'id' => $task->getId(),
             'title' => $task->getTitle(),
             'completed' => $task->getCompleted(),
+             'dueDateTime' => $task->getDueDateTime()?->format(DATE_ATOM), // ISO string NUEVO
             'createdAt' => $task->getCreatedAt()->format('c')
         ]);
     }
@@ -58,6 +65,7 @@ class TaskController extends AbstractController
             'id' => $task->getId(),
             'title' => $task->getTitle(),
             'completed' => $task->getCompleted(),
+            'dueDateTime' => $task->getDueDateTime()?->format(DATE_ATOM),//NUEVO 
             'createdAt' => $task->getCreatedAt()->format('c')
         ], $tasks);
 
@@ -74,6 +82,7 @@ class TaskController extends AbstractController
                     'id' => $task->getId(),
                     'title' => $task->getTitle(),
                     'completed' => $task->getCompleted(),
+                    'dueDateTime' => $task->getDueDateTime()?->format(DATE_ATOM), //NUEVO
                     'createdAt' => $task->getCreatedAt()->format('c')
                 ], $tasks);
 
@@ -115,6 +124,7 @@ class TaskController extends AbstractController
             'id' => $task->getId(),
             'title' => $task->getTitle(),
             'completed' => $task->getCompleted(),
+            'dueDateTime' => $task->getDueDateTime()?->format(DATE_ATOM), //NUEVO
             'createdAt' => $task->getCreatedAt()->format('c')
         ]);
     }

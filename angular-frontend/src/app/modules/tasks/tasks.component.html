@@ -160,9 +160,11 @@
           {{ task.title }}
         </span>
 
-       <span class="text-sm text-slate-500 ml-2" *ngIf="task.dueDateTime">
-  (vence: {{ task.dueDateTime | date:'short' }})
-</span>
+
+        <!-- NUEVO !! mostrar fecha y hora en lista-->
+         <span class="text-sm text-slate-500 ml-2" *ngIf="task.dueDateTime">
+             (vence: {{ task.dueDateTime | date:'short' }})
+        </span>
 
 
 
