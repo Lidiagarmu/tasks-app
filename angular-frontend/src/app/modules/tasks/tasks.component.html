@@ -163,7 +163,7 @@
 
         <!-- NUEVO !! mostrar fecha y hora en lista-->
          <span class="text-sm text-slate-500 ml-2" *ngIf="task.dueDateTime">
-             (vence: {{ task.dueDateTime | date:'short' }})
+             ({{ task.dueDateTime | date:'short' }})
         </span>
 
 
