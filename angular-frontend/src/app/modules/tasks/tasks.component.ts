@@ -218,7 +218,7 @@ export class TasksComponent implements OnInit {
   return task.id;
 }
 
-    //metodo para comprobar tareas vencidas y borrado automatico
+    //metodo para marcar como completadas las tareas cuya fecha de venciimento ya pasó y actualiza la lista
     checkExpiredTasks() {
       const now = new Date();
       let updated = false;
