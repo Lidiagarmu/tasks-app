@@ -111,7 +111,16 @@ export class TasksComponent implements OnInit {
   //método para cargar las tareas
   loadTasks() {
   this.taskService.getOrderedTasks(this.order).subscribe(tasks => {
-    this.allTasks = tasks;
+    const now = new Date(); 
+
+        this.allTasks = tasks.map(task => {
+           // 🔹 Si la fecha+hora de vencimiento ya pasó
+      if (task.dueDateTime && new Date(task.dueDateTime) < now) {
+        return { ...task, completed: true };
+      }
+      return task;
+    });
+
     this.applyFilter(this.search.value.trim().toLowerCase());
   });
 }
@@ -208,6 +217,23 @@ export class TasksComponent implements OnInit {
   //le dices a Angular cómo identificar cada elemento (usualmente con un id) para evitar renderizar toda la lista cada vez que cambia
   trackById(_index: number, task: Task): number {
   return task.id;
+}
+
+checkExpiredTasks() {
+  const now = new Date();
+  let updated = false;
+
+  this.allTasks.forEach(task => {
+    if (task.dueDateTime && new Date(task.dueDateTime) < now && !task.completed) {
+      task.completed = true;
+      updated = true;
+      this.taskService.updateTask(task).subscribe(); // opcional: guardar en backend
+    }
+  });
+
+  if (updated) {
+    this.applyFilter(this.search.value.trim().toLowerCase());
+  }
 }
 
 
