@@ -19,7 +19,10 @@ export const TASKS_COPY = {
     },
     errors: {
       required: 'El título es obligatorio.',
-      minlength: 'Mínimo 3 caracteres.'
+      minlength: 'Mínimo 3 caracteres.',
+      requiredDate: 'La fecha es obligatoria.',
+      requiredTime:'La hora es obligatoria.',
+      pastDateTime: 'No puedes elegir una fecha u hora pasada.'
     },
     button: {
       add: 'Añadir'

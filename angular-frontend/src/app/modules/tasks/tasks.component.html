@@ -110,28 +110,16 @@
 
      <!-- Mensajes de error de Fecha y Hora -->
     <div class="space-y-1">
-    <p *ngIf="form.get('dueDate')?.touched && form.get('dueDate')?.hasError('required')" class="text-red-600 text-sm">
-       La fecha es obligatoria.
-    </p>
-    <p *ngIf="form.get('dueTime')?.touched && form.get('dueTime')?.hasError('required')" class="text-red-600 text-sm">
-      La hora es obligatoria.
-    </p>
+      <p *ngIf="form.get('dueDate')?.touched && form.get('dueDate')?.hasError('required')" class="text-red-600 text-sm">
+        {{copy.form.errors.requiredDate}}
+      </p>
+      <p *ngIf="form.get('dueTime')?.touched && form.get('dueTime')?.hasError('required')" class="text-red-600 text-sm">
+        {{copy.form.errors.requiredTime}}
+      </p>
+      <p *ngIf="form.errors?.['pastDateTime'] && form.touched" class="text-red-600 text-sm">
+        {{copy.form.errors.pastDateTime}}
+      </p>
     </div>
-
-    <div class="space-y-1">
-  <p *ngIf="form.get('dueDate')?.touched && form.get('dueDate')?.hasError('required')" 
-     class="text-red-600 text-sm">
-     La fecha es obligatoria.
-  </p>
-  <p *ngIf="form.get('dueTime')?.touched && form.get('dueTime')?.hasError('required')" 
-     class="text-red-600 text-sm">
-     La hora es obligatoria.
-  </p>
-  <p *ngIf="form.errors?.['pastDateTime'] && form.touched" 
-     class="text-red-600 text-sm">
-     No puedes elegir una fecha u hora pasada.
-  </p>
-</div>
 
 
 
