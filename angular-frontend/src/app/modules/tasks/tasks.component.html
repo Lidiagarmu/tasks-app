@@ -70,7 +70,7 @@
 
          <!--Fecha-->
         <div class="relative flex items-center flex-1">
-            <input type="date" formControlName="dueDate"
+            <input type="date" formControlName="dueDate" [attr.min]="today"
               class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900
                     focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60
                     dark:bg-slate-900 dark:border-slate-700 dark:text-slate-400 cursor-text" />
@@ -85,7 +85,7 @@
       
           <!-- Hora -->
           <div class="relative flex items-center flex-1">
-            <input type="time" formControlName="dueTime"
+            <input type="time" formControlName="dueTime" [attr.min]="minTime"
               class="flex-1 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900
                     focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/60
                     dark:bg-slate-900 dark:border-slate-700 dark:text-slate-400 cursor-text" />
@@ -117,6 +117,22 @@
       La hora es obligatoria.
     </p>
     </div>
+
+    <div class="space-y-1">
+  <p *ngIf="form.get('dueDate')?.touched && form.get('dueDate')?.hasError('required')" 
+     class="text-red-600 text-sm">
+     La fecha es obligatoria.
+  </p>
+  <p *ngIf="form.get('dueTime')?.touched && form.get('dueTime')?.hasError('required')" 
+     class="text-red-600 text-sm">
+     La hora es obligatoria.
+  </p>
+  <p *ngIf="form.errors?.['pastDateTime'] && form.touched" 
+     class="text-red-600 text-sm">
+     No puedes elegir una fecha u hora pasada.
+  </p>
+</div>
+
 
 
 

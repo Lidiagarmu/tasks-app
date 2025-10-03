@@ -12,7 +12,8 @@ import { RouterModule } from '@angular/router';
 import { ToastService } from '../../shared/services/toast.service';
 //import del copy
 import { TASKS_COPY } from './constants/tasks.copy';
-
+//para validador personalizado
+import { AbstractControl, ValidationErrors, ValidatorFn } from '@angular/forms';
 
 
 
@@ -42,6 +43,10 @@ export class TasksComponent implements OnInit {
 
   // 📌 Estado de orden
   order: 'ASC' | 'DESC' = 'ASC';
+  // 📌 Estados con fecha actual y hora mínima
+  today: string = new Date().toISOString().split('T')[0];
+  minTime: string = "00:00";
+
 
 
 
@@ -59,7 +64,7 @@ export class TasksComponent implements OnInit {
         title: ['', [Validators.required, Validators.minLength(3)]],
         dueDate: ['', Validators.required], // nuevo campo
         dueTime: ['', Validators.required] // nuevo campo 
-      });
+      }, { validators: futureDateTimeValidator()});
     }
      //Fin definicion formulario reactivo
  
@@ -70,6 +75,8 @@ export class TasksComponent implements OnInit {
   // 🔹 Ciclo de vida
   ngOnInit() {
   this.loadTasks();
+
+  //filtro de búsqueda
   this.search.valueChanges
     .pipe(
       startWith(this.search.value || ''),
@@ -78,6 +85,20 @@ export class TasksComponent implements OnInit {
       distinctUntilChanged()
     )
     .subscribe(q => this.applyFilter(q));
+
+     // 🔹 actualizar minTime dinámicamente
+    this.form.get('dueDate')?.valueChanges.subscribe(date => {
+    if (date === this.today) {
+      // Si selecciona hoy → bloquear horas pasadas
+      const now = new Date();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const mm = String(now.getMinutes()).padStart(2, '0');
+      this.minTime = `${hh}:${mm}`;
+    } else {
+      // Si selecciona otro día futuro → resetear
+      this.minTime = "00:00";
+    }
+  });
 }
   //Fin ngOnInit
 
@@ -190,11 +211,21 @@ export class TasksComponent implements OnInit {
 }
 
 
-
-
-
-
-
 }
 
+
+//validador que compruebe fecha y hora juntas
+export function futureDateTimeValidator(): ValidatorFn {
+  return (group: AbstractControl): ValidationErrors | null => {
+    const date = group.get('dueDate')?.value;
+    const time = group.get('dueTime')?.value;
+
+    if (!date || !time) return null;
+
+    const now = new Date();
+    const selected = new Date(`${date}T${time}:00`);
+
+    return selected < now ? { pastDateTime: true } : null;
+  };
+}
 
