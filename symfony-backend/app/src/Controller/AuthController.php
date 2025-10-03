@@ -31,14 +31,14 @@ class AuthController extends AbstractController
             return $this->json(['error'=>'Contraseñas no coinciden'],400);
         }
 
-        if($repo->findOneBy(['email'=>$data['email']])) {
-            return $this->json(['error'=>'Email ya registrado'],409);
+        if ($repo->findOneBy(['email' => $data['email']])) {
+            return $this->json(['error' => 'Email ya registrado'], 409);
         }
 
         $user = new User();
         $user->setFullName($data['fullName'])
              ->setEmail($data['email'])
-             ->setPassword($hasher->hashPassword($user,$data['password']))
+             ->setPassword($hasher->hashPassword($user, $data['password']))
              ->setRole($data['role']);
 
         $em->persist($user);
@@ -47,20 +47,19 @@ class AuthController extends AbstractController
         $token = $jwt->create($user);
 
         return $this->json([
-            'token'=>$token,
-            'user'=>[
-                'id'=>$user->getId(),
-                'fullName'=>$user->getFullName(),
-                'email'=>$user->getEmail(),
-                'role'=>$user->getRole()
+            'token' => $token,
+            'user' => [
+                'id' => $user->getId(),
+                'fullName' => $user->getFullName(),
+                'email' => $user->getEmail(),
+                'role' => $user->getRole()
             ]
-        ],201);
+        ], 201);
     }
 
     #[Route('/api/login', methods:['POST'])]
     public function login(): JsonResponse
     {
-        // El login se maneja automáticamente por JWT; esta ruta existe solo para documentación
-        return $this->json(['message'=>'Use /api/login con email y password'],200);
+        return $this->json(['message'=>'Use /api/login con email y password'], 200);
     }
 }
