@@ -144,7 +144,7 @@ export class TasksComponent implements OnInit {
   const date = this.form.value.dueDate; // '2025-10-02'
   const time = this.form.value.dueTime; // '14:30'
   // Combinar en formato ISO local: '2025-10-02T14:30'
-  const dueDateTime = `${date}T${time}:00Z`;
+  const dueDateTime = `${date}T${time}:00`;
 
   // Creamos la nueva tarea usando el valor del FormGroup
   const newTask: Task = {
@@ -156,8 +156,7 @@ export class TasksComponent implements OnInit {
 
   // Llamamos al servicio para agregar la tarea
   this.taskService.addTask(newTask).subscribe((addedTask) => {
-
-    //en lugar de esto  para recargar lista -> this.loadTasks();  
+  
 
     //esto para que la tarea nueva aparezca al final de la lista sin recargar todo
     this.allTasks.push(addedTask); // nuevo al final
@@ -219,22 +218,23 @@ export class TasksComponent implements OnInit {
   return task.id;
 }
 
-checkExpiredTasks() {
-  const now = new Date();
-  let updated = false;
+    //metodo para comprobar tareas vencidas y borrado automatico
+    checkExpiredTasks() {
+      const now = new Date();
+      let updated = false;
 
-  this.allTasks.forEach(task => {
-    if (task.dueDateTime && new Date(task.dueDateTime) < now && !task.completed) {
-      task.completed = true;
-      updated = true;
-      this.taskService.updateTask(task).subscribe(); // opcional: guardar en backend
+      this.allTasks.forEach(task => {
+        if (task.dueDateTime && new Date(task.dueDateTime) < now && !task.completed) {
+          task.completed = true;
+          updated = true;
+          this.taskService.updateTask(task).subscribe(); // opcional: guardar en backend
+        }
+      });
+
+      if (updated) {
+        this.applyFilter(this.search.value.trim().toLowerCase());
+      }
     }
-  });
-
-  if (updated) {
-    this.applyFilter(this.search.value.trim().toLowerCase());
-  }
-}
 
 
 }
