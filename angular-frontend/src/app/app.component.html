@@ -1,15 +1,15 @@
 <div class="flex flex-col min-h-screen bg-gradient-to-r from-[#480048] to-[#C04848]">
   
-  <!-- Header fijo -->
-  <app-header></app-header>
+  <!-- Header solo si hay sesión -->
+  <app-header *ngIf="isLoggedIn"></app-header>
 
   <!-- Contenido dinámico -->
   <main class="flex-1 pt-16 flex flex-col items-center justify-center">
     <router-outlet></router-outlet>
   </main>
 
-  <!-- Footer al final -->
-  <app-footer></app-footer>
+  <!-- Footer solo si hay sesión -->
+  <app-footer *ngIf="isLoggedIn"></app-footer>
 
   <!-- Toast de notificaciones -->
   <app-toast></app-toast>

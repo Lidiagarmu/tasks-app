@@ -58,8 +58,37 @@ class AuthController extends AbstractController
     }
 
     #[Route('/api/login', methods:['POST'])]
-    public function login(): JsonResponse
-    {
-        return $this->json(['message'=>'Use /api/login con email y password'], 200);
+    public function login(
+        Request $request,
+        UserRepository $repo,
+        UserPasswordHasherInterface $hasher,
+        JWTTokenManagerInterface $jwt
+    ): JsonResponse {
+        $data = json_decode($request->getContent(), true);
+
+        if (!isset($data['email'],$data['password'])) {
+            return $this->json(['error'=>'Faltan campos'],400);
+        }
+
+        $user = $repo->findOneBy(['email' => $data['email']]);
+        if (!$user) {
+            return $this->json(['error'=>'Usuario no encontrado'],401);
+        }
+
+        if (!$hasher->isPasswordValid($user, $data['password'])) {
+            return $this->json(['error'=>'Contraseña incorrecta'],401);
+        }
+
+        $token = $jwt->create($user);
+
+        return $this->json([
+            'token' => $token,
+            'user' => [
+                'id' => $user->getId(),
+                'fullName' => $user->getFullName(),
+                'email' => $user->getEmail(),
+                'role' => $user->getRole()
+            ]
+        ]);
     }
 }

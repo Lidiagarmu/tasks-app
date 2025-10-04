@@ -9,6 +9,7 @@ export const appConfig: ApplicationConfig = {
   providers: [
     provideRouter(routes),
     provideHttpClient(),
-    
+    provideZoneChangeDetection(),    // opcional, mantiene la detección de cambios
+
   ]
 };
