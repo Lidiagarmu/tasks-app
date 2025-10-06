@@ -29,19 +29,18 @@ export class LoginComponent {
   }
 
  submit() {
-  console.log('submit', this.loginForm.value);
-  if (!this.loginForm.valid) return;
+  
+  if (!this.loginForm.valid)  {
+    this.errorMessage = 'Por favor completa todos los campos correctamente';
+    return;
+  }
 
   const { email, password } = this.loginForm.value;
-  console.log('Datos a enviar:', { email, password });
+
 
   this.auth.login({ email, password }).subscribe({
     next: (res) => {
       
-
-      console.log('Login correcto', res);
-
-
       this.auth.saveSession(res.token, res.user);
       this.router.navigate(['/landing']);
     },
