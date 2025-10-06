@@ -9,10 +9,10 @@ export const REGISTER_COPY = {
    form: {
     title: 'Crear cuenta',
     placeholder: {
-      nameLabel: '👤 Nombre completo', 
-      emailLabel: '📧 Email',
-      passwordLabel: '🔒 Contraseña',
-      repeatPasswordLabel: '🔒 Repetir contraseña',
+      nameLabel: 'Nombre completo', 
+      emailLabel: 'Email',
+      passwordLabel: 'Contraseña',
+      repeatPasswordLabel: 'Repetir contraseña',
     },
     submitButton: 'Registrarse',
      alreadyHaveAccount: '¿Ya tienes cuenta?',
