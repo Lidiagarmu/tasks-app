@@ -5,6 +5,10 @@ use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Security\Core\User\UserInterface;
 use Symfony\Component\Security\Core\User\PasswordAuthenticatedUserInterface;
 
+use Doctrine\Common\Collections\ArrayCollection;
+use Doctrine\Common\Collections\Collection;
+use App\Entity\Task;
+
 #[ORM\Entity(repositoryClass:"App\Repository\UserRepository")]
 #[ORM\Table(name:"users")]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
@@ -25,6 +29,18 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type:"string", length:50)]
     private string $role;
 
+
+    #[ORM\OneToMany(mappedBy: 'user', targetEntity: Task::class, cascade: ['remove'])]
+    private Collection $tasks;
+
+
+    //constructor
+        public function __construct()
+        {
+            $this->tasks = new ArrayCollection();
+        }
+
+
     // ------------------- Getters y Setters -------------------
 
     public function getId(): ?int { return $this->id; }
@@ -40,6 +56,9 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
 
     public function getRole(): string { return $this->role; }
     public function setRole(string $role): self { $this->role = $role; return $this; }
+
+
+    public function getTasks(): Collection {  return $this->tasks;  }
 
     // ------------------- Métodos obligatorios de UserInterface -------------------
 

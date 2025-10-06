@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\TaskRepository;
 use Doctrine\ORM\Mapping as ORM;
+use App\Entity\User;
 
 #[ORM\Entity(repositoryClass: TaskRepository::class)]
 class Task
@@ -27,6 +28,11 @@ class Task
     //NUEVO CAMPO dueDateTime
     #[ORM\Column(type: 'datetime', nullable: true)]
     private ?\DateTimeInterface $dueDateTime = null;
+
+    //NUEVO
+    #[ORM\ManyToOne(targetEntity: User::class, inversedBy: 'tasks')]
+    #[ORM\JoinColumn(nullable: true)] //permitimos null temporalmente
+    private ?User $user = null;
 
 
     public function __construct()
@@ -86,5 +92,16 @@ class Task
                 return $this;
             }
 
+    // SETTER Y GUETTER PARA user
+        public function getUser(): ?User
+    {
+        return $this->user;
+    }
+
+    public function setUser(?User $user): static
+    {
+        $this->user = $user;
+        return $this;
+    }
 
 }
