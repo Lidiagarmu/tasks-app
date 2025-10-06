@@ -1,6 +1,8 @@
 <nav class="fixed top-0 left-0 right-0 z-50 h-16 bg-white/10 backdrop-blur-md shadow">
   <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-full">
-    <div class="flex items-center justify-between h-full">
+    
+    
+    <div class="flex items-center justify-between h-full w-full">
       
       <!-- Logo que lleva al home -->
       <app-logo-button></app-logo-button>
@@ -38,7 +40,7 @@
                 [routerLinkActiveOptions]="{ exact: true }"
                 class="font-medium transition hover:text-indigo-300"
                 [ngClass]="home.isActive ? 'text-indigo-300' : 'text-white'">
-                Home
+                Inicio
               </a>
 
               <a 
@@ -56,10 +58,21 @@
                 [ngClass]="tasks.isActive ? 'text-indigo-400' : 'text-white'">
                 Tareas
               </a>
+
             </div>
 
-        </div>
+
+          <!-- Botón Logout al final -->
+          <div class="ml-auto">
+            <app-logout-button></app-logout-button>
+          </div>
+
+
       </div>
+
+
+   </div>
+
 
       <!-- Links en móvil -->
       <div *ngIf="isOpen" class="md:hidden px-2 pt-2 pb-3 space-y-1">
@@ -73,6 +86,9 @@
         <a routerLink="/tasks" routerLinkActive="bg-indigo-500"
         (click)="isOpen = false"
           class="block px-3 py-2 rounded-md text-base font-normal text-white hover:bg-indigo-300">Tareas</a>
-      </div>
 
+       </div>
+
+
+  
 </nav>

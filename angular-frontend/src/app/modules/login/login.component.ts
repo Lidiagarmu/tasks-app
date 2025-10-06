@@ -15,8 +15,11 @@ import { LOGIN_COPY } from './constants/login.copy';
 })
 export class LoginComponent {
   loginForm: FormGroup;
-   // 📌 Textos de copy
-    readonly copy = LOGIN_COPY;
+  
+  // 📌 Textos de copy  
+  readonly copy = LOGIN_COPY;
+      
+  errorMessage: string | null = null;
 
   constructor(private fb: FormBuilder, private auth: AuthService, private router: Router) {
     this.loginForm = this.fb.group({
@@ -25,18 +28,24 @@ export class LoginComponent {
     });
   }
 
-  submit() {
-    if (this.loginForm.invalid) return;
+ submit() {
+  console.log('submit', this.loginForm.value);
+  if (!this.loginForm.valid) return;
 
-    this.auth.login(this.loginForm.value).subscribe({
-      next: (res) => {
-        this.auth.saveToken(res.token);
-        this.router.navigate(['/landing']);
-      },
-      error: (err) => {
-        console.error(err);
-        alert(err.error.error || 'Error al iniciar sesión');
-      }
-    });
-  }
+  const { email, password } = this.loginForm.value;
+  console.log('Datos a enviar:', { email, password });
+
+  this.auth.login({ email, password }).subscribe({
+    next: (res) => {
+      console.log('Login correcto', res);
+      this.auth.saveToken(res.token);
+      this.router.navigate(['/tasks']);
+    },
+    error: (err) => {
+      console.log('Error login', err);
+      this.errorMessage = err.error?.error || 'Usuario o contraseña incorrectos';
+    }
+  });
+}
+
 }
