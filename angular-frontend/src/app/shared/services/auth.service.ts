@@ -22,6 +22,9 @@ export class AuthService {
   private _loggedIn = new BehaviorSubject<boolean>(this.getToken() !== null);
   public readonly loggedIn$ = this._loggedIn.asObservable();
 
+  private user: { name: string } | null = null;
+
+
   constructor(private http: HttpClient) {}
 
   register(data: any): Observable<AuthResponse> {
@@ -49,5 +52,9 @@ export class AuthService {
 
   isLoggedIn(): boolean {
     return !!this.getToken();
+  }
+
+   getUserName(): string {
+    return this.user ? this.user.name : 'Invitado';
   }
 }

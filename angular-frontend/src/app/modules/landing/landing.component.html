@@ -7,8 +7,11 @@
         {{ copy.hero.title }}
     </h1>
    
-     <div class="flex flex-col space-y-4">
-     </div>
+   <!-- Contenido privado: solo visible si el usuario está logueado -->
+    <div *ngIf="auth.isLoggedIn()">
+      <p class="text-white">¡Bienvenido a tu landing privada!</p>
+
+    </div>
 
   </article>
 </section>

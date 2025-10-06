@@ -39,7 +39,7 @@ export class LoginComponent {
     next: (res) => {
       console.log('Login correcto', res);
       this.auth.saveToken(res.token);
-      this.router.navigate(['/tasks']);
+      this.router.navigate(['/landing']);
     },
     error: (err) => {
       console.log('Error login', err);

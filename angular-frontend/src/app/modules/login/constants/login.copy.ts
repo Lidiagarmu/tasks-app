@@ -12,8 +12,8 @@ export const LOGIN_COPY = {
   },
 
   placeholder: {
-    email: '      Email',
-    password: '      Contraseña'
+    email: ' 📧 Email',
+    password: '🔒 Contraseña'
   },
   noAccount: '¿No tienes cuenta?',
   registerLink: 'Regístrate'

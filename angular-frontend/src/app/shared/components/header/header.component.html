@@ -35,7 +35,7 @@
       <!-- Links en escritorio -->
           <div class="hidden md:flex space-x-8">
               <a 
-                routerLink="/" 
+                routerLink="/landing" 
                 routerLinkActive #home="routerLinkActive"
                 [routerLinkActiveOptions]="{ exact: true }"
                 class="font-medium transition hover:text-indigo-300"
@@ -76,10 +76,10 @@
 
       <!-- Links en móvil -->
       <div *ngIf="isOpen" class="md:hidden px-2 pt-2 pb-3 space-y-1">
-        <a routerLink="/" routerLinkActive="bg-indigo-500"
+        <a routerLink="/landing" routerLinkActive="bg-indigo-500"
         [routerLinkActiveOptions]="{ exact: true }"
         (click)="isOpen = false"
-          class="block px-3 py-2 rounded-md text-base font-normal text-white hover:bg-indigo-300">Home</a>
+          class="block px-3 py-2 rounded-md text-base font-normal text-white hover:bg-indigo-300">Inicio</a>
         <a routerLink="/onboarding" routerLinkActive="bg-indigo-500"
         (click)="isOpen = false"
           class="block px-3 py-2 rounded-md text-base font-normal text-white hover:bg-indigo-300">Onboarding</a>

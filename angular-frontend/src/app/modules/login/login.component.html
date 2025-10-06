@@ -9,7 +9,7 @@
         placeholder={{copy.placeholder.email}} 
         class="w-full px-4 py-3 rounded-lg bg-white/20 placeholder-white/70 focus:bg-white/30 outline-none"
       />
-      <span class="absolute left-3 top-3 text-white/70">📧</span>
+
     </div>
 
     <div class="relative">
@@ -19,13 +19,13 @@
         placeholder={{copy.placeholder.password}} 
         class="w-full px-4 py-3 rounded-lg bg-white/20 placeholder-white/70 focus:bg-white/30 outline-none"
       />
-      <span class="absolute left-3 top-3 text-white/70">🔒</span>
+
     </div>
 
     <!-- Mostrar error de login -->
-    <div *ngIf="errorMessage" class="bg-red-600 text-white text-center p-2 rounded mb-2">
-      {{ errorMessage }}
-    </div>
+  <div *ngIf="errorMessage" class="bg-red-600 text-white text-center p-2 rounded mb-2">
+    {{ errorMessage }}
+  </div>
 
     <button 
       type="submit" 
