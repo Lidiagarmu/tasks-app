@@ -36,7 +36,7 @@ export class RegisterComponent {
       next: (res) => {
         console.debug('Register response:', res);
         if (res && res.token) {
-          this.auth.saveToken(res.token);
+          this.auth.saveSession(res.token, res.user);
           // usar navigateByUrl para forzar navegación
           this.router.navigateByUrl('/landing');
         } else {

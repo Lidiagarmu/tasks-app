@@ -8,10 +8,10 @@
     </h1>
    
    <!-- Contenido privado: solo visible si el usuario está logueado -->
-    <div *ngIf="auth.isLoggedIn()">
-      <p class="text-white">Bienvenido a tu landing privada, {{auth.getUserName()}}</p>
+<div *ngIf="auth.loggedIn$ | async">
+  <p class="text-white">Bienvenido a tu landing privada, {{auth.getUserName()}}</p>
+</div>
 
-    </div>
 
   </article>
 </section>

@@ -22,16 +22,22 @@ export class AuthService {
   private _loggedIn = new BehaviorSubject<boolean>(this.getToken() !== null);
   public readonly loggedIn$ = this._loggedIn.asObservable();
 
-  private user: { fullName: string; email: string } | null = null;
+  private user: { id: number; fullName: string; email: string; role: string } | null = null;
 
 
-  constructor(private http: HttpClient) { 
-      // Si hay datos guardados, los restauramos al iniciar la app
+    constructor(private http: HttpClient) { 
+      // Restaurar sesión si hay token
       const storedUser = localStorage.getItem('user');
-      if (storedUser) {
+      const token = localStorage.getItem('token');
+
+      if (storedUser && token) {
         this.user = JSON.parse(storedUser);
+        this._loggedIn.next(true);
+      } else {
+        this._loggedIn.next(false);
+      }
     }
-  }
+
 
   register(data: any): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.baseUrl}/register`, data);
@@ -43,7 +49,7 @@ export class AuthService {
 
 
   saveSession(token: string, user: any) {
-  console.log('✅ Guardando sesión con:', user); // 👈 debería salir esto
+  
   if (!token) return;
 
   localStorage.setItem('token', token);
