@@ -6,6 +6,6 @@
 
 export const LANDING_COPY = {
   hero: {
-    title: 'Welcome to the Landing Page'
+    title: 'Bienvenido a tu área privada'
   }
 };

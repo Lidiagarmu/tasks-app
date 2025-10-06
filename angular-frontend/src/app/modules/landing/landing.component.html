@@ -9,7 +9,7 @@
    
    <!-- Contenido privado: solo visible si el usuario está logueado -->
 <div *ngIf="auth.loggedIn$ | async">
-  <p class="text-white">Bienvenido a tu landing privada, {{auth.getUserName()}}</p>
+        <span class="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-pink-500 via-purple-500 to-indigo-500 bg-clip-text text-transparent animate-text">{{ auth.getUserName() }}</span>
 </div>
 
 
