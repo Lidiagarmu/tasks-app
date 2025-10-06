@@ -31,12 +31,14 @@ export class LoginComponent {
  submit() {
   
   if (!this.loginForm.valid)  {
-    this.errorMessage = 'Por favor completa todos los campos correctamente';
+    this.errorMessage = 'Usuario o contraseña incorrectos';
     return;
   }
 
   const { email, password } = this.loginForm.value;
 
+
+    
 
   this.auth.login({ email, password }).subscribe({
     next: (res) => {
