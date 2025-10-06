@@ -12,19 +12,33 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 #[Route('/api/tasks')]
 class TaskController extends AbstractController
 {
-    #[Route('', name: 'list_tasks', methods: ['GET'])]
-    public function list(EntityManagerInterface $em): JsonResponse
-    {
-        $tasks = $em->getRepository(Task::class)->findAll();
-        $data = array_map(fn($task) => [
-            'id' => $task->getId(),
-            'title' => $task->getTitle(),
-            'completed' => $task->getCompleted(),
-            'dueDateTime' => $task->getDueDateTime()?->format(DATE_ATOM), //NUEVO
-            'createdAt' => $task->getCreatedAt()->format('c')
-        ], $tasks);
-        return $this->json($data);
-    }
+
+
+        #[Route('', name: 'list_tasks', methods: ['GET'])]
+        public function list(EntityManagerInterface $em): JsonResponse
+        {
+
+            //obtiene usuario a partir del token
+            $user = $this->getUser();
+
+            if (!$user) {
+                return $this->json(['error' => 'No autenticado'], 401);
+            }
+
+            //busca las tareas cuyo user_id coincide con el usuario
+            $tasks = $em->getRepository(Task::class)->findBy(['user' => $user]);
+
+            $data = array_map(fn($task) => [
+                'id' => $task->getId(),
+                'title' => $task->getTitle(),
+                'completed' => $task->getCompleted(),
+                'dueDateTime' => $task->getDueDateTime()?->format(DATE_ATOM),
+                'createdAt' => $task->getCreatedAt()->format('c')
+            ], $tasks);
+
+            return $this->json($data);
+        }
+
 
     #[Route('', name: 'create_task', methods: ['POST'])]
     public function create(Request $request, EntityManagerInterface $em): JsonResponse
