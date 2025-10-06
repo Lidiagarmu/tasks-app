@@ -9,6 +9,9 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use App\Entity\Task;
 
+use Symfony\Component\Validator\Constraints as Assert;
+
+
 #[ORM\Entity(repositoryClass:"App\Repository\UserRepository")]
 #[ORM\Table(name:"users")]
 class User implements UserInterface, PasswordAuthenticatedUserInterface
@@ -23,8 +26,22 @@ class User implements UserInterface, PasswordAuthenticatedUserInterface
     #[ORM\Column(type:"string", length:180, unique:true)]
     private string $email;
 
+   /* #[ORM\Column(type:"string")]
+    private string $password;*/
+
     #[ORM\Column(type:"string")]
+    #[Assert\NotBlank(message: "La contraseña no puede estar vacía.")]
+    #[Assert\Length(
+        min: 6,
+        minMessage: "La contraseña debe tener al menos {{ limit }} caracteres."
+    )]
+    #[Assert\Regex(
+        pattern: '/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).+$/',
+        message: "La contraseña debe contener al menos una mayúscula, una minúscula, un número y un símbolo."
+    )]
     private string $password;
+
+
 
     #[ORM\Column(type:"string", length:50)]
     private string $role;

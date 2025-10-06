@@ -69,6 +69,30 @@
       
     </div>
 
+      <!-- Barra de progreso -->
+    <div class="w-full h-2 bg-white/20 rounded-full mt-2">
+      <div 
+        class="h-2 rounded-full transition-all duration-300"
+        [style.width.%]="passwordStrength"
+        [ngClass]="{
+          'bg-red-500': passwordStrength < 40,
+          'bg-yellow-400': passwordStrength >= 40 && passwordStrength < 80,
+          'bg-green-500': passwordStrength >= 80
+        }"
+      ></div>
+    </div>
+
+
+      <!-- Requisitos -->
+      <ul class="text-xs mt-2 space-y-1">
+        <li [ngClass]="passwordChecks.length ? 'text-green-400' : 'text-white/70'">• Mínimo 6 caracteres</li>
+        <li [ngClass]="passwordChecks.lowercase ? 'text-green-400' : 'text-white/70'">• Una letra minúscula</li>
+        <li [ngClass]="passwordChecks.uppercase ? 'text-green-400' : 'text-white/70'">• Una letra mayúscula</li>
+        <li [ngClass]="passwordChecks.number ? 'text-green-400' : 'text-white/70'">• Un número</li>
+        <li [ngClass]="passwordChecks.symbol ? 'text-green-400' : 'text-white/70'">• Un símbolo</li>
+      </ul>
+
+
     <button 
       type="submit" 
       class="w-full bg-white/30 hover:bg-white/50 transition rounded-lg py-3 font-semibold text-black cursor-pointer"
