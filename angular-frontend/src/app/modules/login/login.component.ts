@@ -37,8 +37,12 @@ export class LoginComponent {
 
   this.auth.login({ email, password }).subscribe({
     next: (res) => {
+      
+
       console.log('Login correcto', res);
-      this.auth.saveToken(res.token);
+
+
+      this.auth.saveSession(res.token, res.user);
       this.router.navigate(['/landing']);
     },
     error: (err) => {

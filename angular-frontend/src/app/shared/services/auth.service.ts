@@ -22,10 +22,16 @@ export class AuthService {
   private _loggedIn = new BehaviorSubject<boolean>(this.getToken() !== null);
   public readonly loggedIn$ = this._loggedIn.asObservable();
 
-  private user: { name: string } | null = null;
+  private user: { fullName: string; email: string } | null = null;
 
 
-  constructor(private http: HttpClient) {}
+  constructor(private http: HttpClient) { 
+      // Si hay datos guardados, los restauramos al iniciar la app
+      const storedUser = localStorage.getItem('user');
+      if (storedUser) {
+        this.user = JSON.parse(storedUser);
+    }
+  }
 
   register(data: any): Observable<AuthResponse> {
     return this.http.post<AuthResponse>(`${this.baseUrl}/register`, data);
@@ -35,11 +41,19 @@ export class AuthService {
     return this.http.post<AuthResponse>(`${this.baseUrl}/login`, data);
   }
 
-  saveToken(token: string) {
-    if (!token) return;
-    localStorage.setItem('token', token);
-    this._loggedIn.next(true);
-  }
+
+  saveSession(token: string, user: any) {
+  console.log('✅ Guardando sesión con:', user); // 👈 debería salir esto
+  if (!token) return;
+
+  localStorage.setItem('token', token);
+  localStorage.setItem('user', JSON.stringify(user));
+
+  this.user = user;
+  this._loggedIn.next(true);
+}
+
+
 
   getToken(): string | null {
     return localStorage.getItem('token');
@@ -47,14 +61,18 @@ export class AuthService {
 
   logout() {
     localStorage.removeItem('token');
+    localStorage.removeItem('user');
+    this.user = null;
     this._loggedIn.next(false);
   }
+
 
   isLoggedIn(): boolean {
     return !!this.getToken();
   }
 
-   getUserName(): string {
-    return this.user ? this.user.name : 'Invitado';
+ // Devuelve el nombre del usuario actual
+  getUserName(): string {
+    return this.user?.fullName || 'Invitado';
   }
 }
