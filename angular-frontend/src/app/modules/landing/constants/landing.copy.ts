@@ -6,6 +6,7 @@
 
 export const LANDING_COPY = {
   hero: {
-    title: 'Bienvenido a tu área privada'
+    title: 'Bienvenido a tu área privada',
+    subtitle: 'Organiza tus tareas, sigue tu onboarding y saca el máximo partido'
   }
 };

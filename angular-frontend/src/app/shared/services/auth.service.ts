@@ -65,6 +65,30 @@ export class AuthService {
     return localStorage.getItem('token');
   }
 
+  /**
+   * Return a user-friendly name. Prefer stored user, then token payload, otherwise 'Invitado'.
+   */
+  getUserName(): string {
+    if (this.user?.fullName) return this.user.fullName;
+
+    const token = this.getToken();
+    if (!token) return 'Invitado';
+
+    try {
+      const parts = token.split('.');
+      if (parts.length < 2) return 'Invitado';
+      const payloadJson = atob(parts[1].replace(/-/g, '+').replace(/_/g, '/'));
+      // decodeURIComponent trick for unicode-safe base64
+      const payload = JSON.parse(decodeURIComponent(payloadJson.split('').map(function(c) {
+        return '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2);
+      }).join('')));
+
+      return payload.fullName || payload.name || payload.username || payload.email || 'Invitado';
+    } catch (e) {
+      return 'Invitado';
+    }
+  }
+
   logout() {
     localStorage.removeItem('token');
     localStorage.removeItem('user');
@@ -77,8 +101,5 @@ export class AuthService {
     return !!this.getToken();
   }
 
- // Devuelve el nombre del usuario actual
-  getUserName(): string {
-    return this.user?.fullName || 'Invitado';
-  }
+ // ...existing code...
 }
