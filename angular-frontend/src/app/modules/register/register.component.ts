@@ -45,7 +45,7 @@ export class RegisterComponent {
       ]
       ],
       passwordConfirm: ['', Validators.required],
-      role: ['user']
+  role: ['ROLE_USER']
     });
         this.registerForm.get('password')?.valueChanges.subscribe(value => this.validatePassword(value));
 

@@ -36,10 +36,19 @@ class AuthController extends AbstractController
         }
 
         $user = new User();
+        // Normalizar role: aceptar 'user' o 'ROLE_USER' desde frontend
+        $role = $data['role'];
+        if (is_string($role)) {
+            $r = strtoupper($role);
+            if ($r === 'USER') {
+                $role = 'ROLE_USER';
+            }
+        }
+
         $user->setFullName($data['fullName'])
              ->setEmail($data['email'])
              ->setPassword($hasher->hashPassword($user, $data['password']))
-             ->setRole($data['role']);
+             ->setRole($role);
 
         $em->persist($user);
         $em->flush();
